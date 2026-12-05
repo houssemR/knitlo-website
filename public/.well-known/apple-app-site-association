@@ -4,9 +4,29 @@
     "details": [
       {
         "appID": "Y6T6RT8BDZ.com.craftmadeby.app",
-        "paths": ["/m/*"],
+        "paths": [
+          "/m/*",
+          "/stripe/*",
+          "/pattern-paid*",
+          "/pattern-cancelled*"
+        ],
         "components": [
-          { "/": "/m/*", "comment": "Maker profile links: craftmadeby.com/m/<INVITE-CODE>" }
+          {
+            "/": "/m/*",
+            "comment": "Maker profile links: craftmadeby.com/m/<INVITE-CODE>"
+          },
+          {
+            "/": "/stripe/*",
+            "comment": "Back from Stripe onboarding (Set up payouts)"
+          },
+          {
+            "/": "/pattern-paid*",
+            "comment": "Back from Stripe Checkout: paid"
+          },
+          {
+            "/": "/pattern-cancelled*",
+            "comment": "Back from Stripe Checkout: cancelled"
+          }
         ]
       }
     ]

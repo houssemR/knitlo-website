@@ -1,0 +1,16 @@
+/* The pages Stripe sends people back to (pattern bought / cancelled, payouts
+   set up / link expired). Same ground and faces as the site's 404 card. */
+:root{--ground:#CFDCC8;--pine:#1F3326;--ink:#1E1B19;--soft:#4A4A40;--paper:#FBF6EC}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:var(--ground);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;text-align:center}
+.card{display:grid;justify-items:center;gap:14px;max-width:30rem;padding:36px 28px 30px;background:var(--paper);
+  border-radius:28px;outline:1.5px dashed rgba(31,51,38,.28);outline-offset:-10px}
+.card img{width:56px;height:56px;border-radius:22%}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(1.8rem,6vw,2.4rem);line-height:1.08;
+  letter-spacing:-.015em;color:var(--pine);margin:4px 0 0;text-wrap:balance}
+p{margin:0;line-height:1.5;color:var(--soft)}
+.open{margin-top:8px;display:inline-block;padding:14px 26px;border-radius:999px;background:var(--pine);color:var(--paper);
+  font-weight:600;text-decoration:none}
+.open:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+.note{font-size:.92rem}
