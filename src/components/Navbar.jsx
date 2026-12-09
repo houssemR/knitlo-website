@@ -7,6 +7,7 @@ import './Navbar.css';
 const LINKS = [
   ['#making', 'Document'],
   ['#pattern', 'Patterns'],
+  ['#market', 'Market'],
   ['#counter', 'Row counter'],
   ['#corner', 'Your corner'],
   ['#proof', 'Certified'],
@@ -42,8 +43,7 @@ export default function Navbar() {
       </div>
       <div className="container nav-inner">
         <a href="#top" className="nav-brand" onClick={() => setOpen(false)}>
-          <img src="/logo.svg" alt="" className="brand-tile nav-logo" />
-          <span className="nav-name">Craft MadeBy</span>
+          <img src="/images/brand/knitlo-wordmark.png" alt="Knitlo" className="nav-wordmark" width="120" height="29" />
         </a>
 
         <div className={`nav-links ${open ? 'is-open' : ''}`}>

@@ -57,7 +57,7 @@
 .proof-rank-list span {
   display: inline-block;
   font-family: var(--display);
-  font-style: italic;
+  font-style: normal;
   font-weight: 700;
   font-size: clamp(1.18rem, 1.9vw, 1.34rem);
   color: var(--porcelain);

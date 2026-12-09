@@ -42,7 +42,7 @@ export default function Giveaway() {
             <div className="give-shots">
               <figure className="give-shot give-shot--a">
                 <div className="device"><div className="device-screen">
-                  <img src="/images/app/gift.webp" alt="The wrapping wizard in Craft MadeBy: choosing a bow and a colour before publishing a giveaway" loading="lazy" width="640" height="1421" />
+                  <img src="/images/app/gift.webp" alt="The wrapping wizard in Knitlo: choosing a bow and a colour before publishing a giveaway" loading="lazy" width="640" height="1421" />
                 </div></div>
               </figure>
               <figure className="give-shot give-shot--b">

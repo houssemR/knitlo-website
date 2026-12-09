@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 /**
- * Craft MadeBy icon set — one hand: 24×24, 1.6 stroke, round caps,
+ * Knitlo icon set — one hand: 24×24, 1.6 stroke, round caps,
  * currentColor. Calm "workshop tool" line icons replacing the old emoji.
  */
 const I = ({ children, size = 20, className = '', ...rest }) => (

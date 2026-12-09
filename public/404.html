@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Craft MadeBy</title>
+  <title>Knitlo</title>
   <meta name="robots" content="noindex">
   <!-- Link-preview tags for scrapers that land here (they don't run the
        script below): a generic branded card. Per-maker previews need the
        page served with a 200 from a host that can proxy /m/* (e.g. a
        Cloudflare Worker in front of GitHub Pages). -->
-  <meta property="og:site_name" content="Craft MadeBy">
+  <meta property="og:site_name" content="Knitlo">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="A maker on Craft MadeBy">
+  <meta property="og:title" content="A maker on Knitlo">
   <meta property="og:description" content="See their handmade pieces and connect with them in the app. Handmade · Documented · Celebrated.">
-  <meta property="og:image" content="https://craftmadeby.com/images/og-card.jpg">
+  <meta property="og:image" content="https://knitlo.com/images/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="A maker on Craft MadeBy">
+  <meta name="twitter:title" content="A maker on Knitlo">
   <meta name="twitter:description" content="See their handmade pieces and connect with them in the app.">
-  <meta name="twitter:image" content="https://craftmadeby.com/images/og-card.jpg">
+  <meta name="twitter:image" content="https://knitlo.com/images/og-card.jpg">
   <!--
-    GitHub Pages fallback for maker profile links (craftmadeby.com/m/<CODE>).
+    GitHub Pages fallback for maker profile links (knitlo.com/m/<CODE>, and craftmadeby.com via its redirect site).
 
     The real page is server-rendered by the Supabase edge function
     `profile-card` (it carries the Open Graph tags that give the link a rich
@@ -50,7 +50,7 @@
       function card(title, note) {
         return '<div class="fallback"><img src="/logo.svg" alt="">' +
                '<h1>' + title + '</h1><p>' + note + '</p>' +
-               '<p><a href="/">Back to craftmadeby.com</a></p></div>';
+               '<p><a href="/">Back to knitlo.com</a></p></div>';
       }
       if (!m) {
         msg.innerHTML = card('Page not found', 'That address does not exist here.');

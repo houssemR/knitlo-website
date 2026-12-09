@@ -49,18 +49,18 @@ export default function Proof() {
             <div className="proof-stage">
               <figure className="proof-shot proof-shot--a">
                 <div className="device"><div className="device-screen">
-                  <img src="/images/app/portfolio.webp" alt="A Craft MadeBy portfolio with hours honed, masterpieces and a Certified Handmade seal" loading="lazy" width="640" height="1421" />
+                  <img src="/images/app/portfolio.webp" alt="A Knitlo portfolio with hours honed, masterpieces and a Certified Handmade seal" loading="lazy" width="640" height="1421" />
                 </div></div>
               </figure>
               <figure className="proof-shot proof-shot--b">
                 <div className="device"><div className="device-screen">
-                  <img src="/images/app/giveaway.webp" alt="A wrapped giveaway in Craft MadeBy" loading="lazy" width="640" height="1421" />
+                  <img src="/images/app/giveaway.webp" alt="A wrapped giveaway in Knitlo" loading="lazy" width="640" height="1421" />
                 </div></div>
               </figure>
 
               {/* The seal itself, pressed under the screens that earn it. */}
               <figure className="proof-seal press">
-                <img src="/images/seal.png" alt="The Craft MadeBy wax seal, pressed on a certified piece" width="440" height="440" loading="lazy" />
+                <img src="/images/seal.png" alt="The Knitlo wax seal, pressed on a certified piece" width="440" height="440" loading="lazy" />
                 <figcaption>
                   <strong>Certified Handmade</strong>
                   <span>Sealed in wax, with your name and the date</span>

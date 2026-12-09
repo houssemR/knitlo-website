@@ -56,7 +56,7 @@ export default function Counter() {
                 <div className="device"><div className="device-screen">
                   <img
                     src="/images/app/counting.webp"
-                    alt="Night mode in Craft MadeBy: a single large row count on a black screen"
+                    alt="Night mode in Knitlo: a single large row count on a black screen"
                     loading="lazy" width="640" height="1421"
                   />
                 </div></div>
@@ -65,7 +65,7 @@ export default function Counter() {
                 <figcaption>On your home screen</figcaption>
                 <img
                   src="/images/app/widget.webp"
-                  alt="The Craft MadeBy home-screen widget showing a row count, a timer and plus and minus buttons"
+                  alt="The Knitlo home-screen widget showing a row count, a timer and plus and minus buttons"
                   loading="lazy" width="760" height="669"
                 />
               </figure>

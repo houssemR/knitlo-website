@@ -31,9 +31,9 @@ export default function Hero() {
           </h1>
 
           <p className="lede hero-in">
-            Craft MadeBy is the journal for everything you make by hand. Count
-            the rows, record the real hours, keep the photos in order — and end
-            up with a portfolio that proves the work was yours.
+            Knitlo is the journal for everything you make by hand. Count
+            the rows, record the real hours, keep the photos in order — then
+            sell the pattern of what you made, or buy one from another maker.
           </p>
 
           <div className="hero-ctas hero-in">
@@ -63,7 +63,7 @@ export default function Hero() {
               <div className="device"><div className="device-screen">
                 <img
                   src="/images/app/workshop.webp"
-                  alt="The Craft MadeBy workshop, showing finished pieces from other crafters"
+                  alt="The Knitlo workshop, showing finished pieces from other crafters"
                   width="640" height="1421" loading="eager" fetchPriority="high"
                 />
               </div></div>

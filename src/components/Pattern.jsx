@@ -82,7 +82,7 @@ export default function Pattern() {
             <div className="pattern-stage">
               <figure className="pattern-phone pattern-phone--a">
                 <div className="device"><div className="device-screen">
-                  <img src="/images/pattern/chart.webp" alt="The chart editor in Craft MadeBy: a hearts-and-diamonds colourwork chart, 24 stitches by 30 rows, with the stitch symbols and the shelf yarns underneath" loading="lazy" width="640" height="1351" />
+                  <img src="/images/pattern/chart.webp" alt="The chart editor in Knitlo: a hearts-and-diamonds colourwork chart, 24 stitches by 30 rows, with the stitch symbols and the shelf yarns underneath" loading="lazy" width="640" height="1351" />
                 </div></div>
               </figure>
               <figure className="pattern-phone pattern-phone--b">
@@ -111,7 +111,7 @@ export default function Pattern() {
               <h3 className="h-md">See it knitted up</h3>
               <p>A realistic knitted preview of one repeat, or the repeat tiled 3 × 3.</p>
               <figure className="pattern-swatch">
-                <img src="/images/pattern/swatch.webp" alt="The hearts-and-diamonds chart knitted up in Craft MadeBy, the repeat tiled three by three" loading="lazy" width="840" height="797" />
+                <img src="/images/pattern/swatch.webp" alt="The hearts-and-diamonds chart knitted up in Knitlo, the repeat tiled three by three" loading="lazy" width="840" height="797" />
                 <figcaption>The chart above, tiled 3 × 3</figcaption>
               </figure>
             </div>

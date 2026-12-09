@@ -2,6 +2,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Making from './components/Making'
 import Pattern from './components/Pattern'
+import Market from './components/Market'
 import Counter from './components/Counter'
 import Corner from './components/Corner'
 import Proof from './components/Proof'
@@ -11,7 +12,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 /* The order a crafter meets the app: make a piece, chart its pattern, count
-   the rows, decorate your corner, prove it is handmade, give it away. The
+   the rows, sell or buy the pattern, decorate your corner, prove it is handmade, give it away. The
    download lives in the header and in the footer rather than in a section
    of its own. */
 function App() {
@@ -22,6 +23,7 @@ function App() {
         <Hero />
         <Making />
         <Pattern />
+        <Market />
         <Counter />
         <Corner />
         <Proof />

@@ -7,8 +7,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-inner">
         <div className="footer-brand-col">
-          <img src="/logo.svg" alt="" className="brand-tile footer-logo" />
-          <span className="footer-brand-name">Craft MadeBy</span>
+          <img src="/images/brand/knitlo-wordmark-light.png" alt="Knitlo" className="footer-wordmark" width="132" height="32" />
           <p className="footer-brand-tagline">Where crafters leave their mark.</p>
           <p className="footer-cta-line">Free, in twelve languages. Premium free for fourteen days.</p>
           <div className="footer-store-links">
@@ -25,7 +24,7 @@ export default function Footer() {
               Google Play
             </a>
           </div>
-          <ul className="footer-social" aria-label="Craft MadeBy on social media">
+          <ul className="footer-social" aria-label="Knitlo on social media">
             <li>
               <a href="https://www.instagram.com/craft_madeby/" target="_blank" rel="noopener" className="footer-social-link" aria-label="Instagram">
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
@@ -96,7 +95,7 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <div className="container">
-          <span className="footer-copy">© 2026 Craft MadeBy. All rights reserved.</span>
+          <span className="footer-copy">© 2026 Knitlo. All rights reserved.</span>
           <span className="footer-made">Made by hand, for people who make by hand.</span>
         </div>
       </div>

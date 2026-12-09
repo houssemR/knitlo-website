@@ -46,8 +46,8 @@ async function quotaTicket(checkOnly) {
   }
 }
 
-// The app links here as: https://craftmadeby.com/?email=<email>&name=<account>#contact
-// so the sender's email and Craft MadeBy account name arrive pre-filled.
+// The app links here as: https://knitlo.com/?email=<email>&name=<account>#contact
+// so the sender's email and Knitlo account name arrive pre-filled.
 export default function Contact() {
   useReveal();
   const [form, setForm] = useState({ name: '', email: '', topic: '', message: '' });
@@ -87,13 +87,13 @@ export default function Contact() {
       return;
     }
     try {
-      // FormSubmit relays the submission to support@craftmadeby.com — no
+      // FormSubmit relays the submission to support@knitlo.com — no
       // backend needed on this static site.
-      const res = await fetch('https://formsubmit.co/ajax/support@craftmadeby.com', {
+      const res = await fetch('https://formsubmit.co/ajax/support@knitlo.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `[Craft MadeBy] ${form.topic || 'Contact'} — ${form.name || 'unknown account'}`,
+          _subject: `[Knitlo] ${form.topic || 'Contact'} — ${form.name || 'unknown account'}`,
           'Account name': form.name,
           'Email': form.email,
           'Topic': form.topic,
@@ -108,8 +108,8 @@ export default function Contact() {
   }
 
   const mailtoHref =
-    'mailto:support@craftmadeby.com' +
-    `?subject=${encodeURIComponent(`[Craft MadeBy] ${form.topic || 'Contact'}`)}` +
+    'mailto:support@knitlo.com' +
+    `?subject=${encodeURIComponent(`[Knitlo] ${form.topic || 'Contact'}`)}` +
     `&body=${encodeURIComponent(
       `Account name: ${form.name}\nEmail: ${form.email}\nTopic: ${form.topic}\n\n${form.message}`,
     )}`;
@@ -149,7 +149,7 @@ export default function Contact() {
             <form className="contact-form" onSubmit={submit}>
               <div className="contact-row">
                 <label className="contact-field">
-                  <span>Craft MadeBy account name</span>
+                  <span>Knitlo account name</span>
                   <input
                     type="text"
                     value={form.name}
@@ -205,7 +205,7 @@ export default function Contact() {
               {status === 'error' && (
                 <p className="contact-error">
                   Sending failed — please try again, or email us directly at{' '}
-                  <a href={mailtoHref}>support@craftmadeby.com</a>.
+                  <a href={mailtoHref}>support@knitlo.com</a>.
                 </p>
               )}
 

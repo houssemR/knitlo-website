@@ -7,7 +7,7 @@ const [appDir, siteDir] = process.argv.slice(2);
 const src = fs.readFileSync(path.join(appDir, 'lib/screens/legal_screens.dart'), 'utf8');
 
 // ── parse the Dart constants ────────────────────────────────────────────────
-const dartString = (s) => s.replace(/\\'/g, "'").replace(/\\n/g, '\n').replace(/\\\\/g, '\\').replace(/\$_kContactEmail/g, 'support@craftmadeby.com');
+const dartString = (s) => s.replace(/\\'/g, "'").replace(/\\n/g, '\n').replace(/\\\\/g, '\\').replace(/\$_kContactEmail/g, 'support@knitlo.com');
 function constOf(name) {
   const m = new RegExp(`const String ${name} = '([^']*)';`).exec(src);
   if (!m) throw new Error(name + ' not found');
@@ -33,7 +33,7 @@ function listOf(name) {
 // ── render ──────────────────────────────────────────────────────────────────
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&ldquo;').replace(/’/g, '&rsquo;');
-const link = (s) => esc(s).replace(/support@craftmadeby\.com/g, '<a href="mailto:support@craftmadeby.com">support@craftmadeby.com</a>')
+const link = (s) => esc(s).replace(/support@knitlo\.com/g, '<a href="mailto:support@knitlo.com">support@knitlo.com</a>')
   .replace(/&ldquo;as is&ldquo;/g, '&ldquo;as is&rdquo;').replace(/&ldquo;we&ldquo;, &ldquo;us&ldquo;/g, '&ldquo;we&rdquo;, &ldquo;us&rdquo;');
 
 function renderBody(body) {
@@ -55,11 +55,11 @@ function renderBody(body) {
 
 const PAGES = [
   { file: 'privacy.html', list: '_privacy', version: '_kPrivacyVersion', title: 'Privacy Policy',
-    desc: 'How Craft MadeBy collects, uses and protects your information.' },
+    desc: 'How Knitlo collects, uses and protects your information.' },
   { file: 'terms.html', list: '_terms', version: '_kTermsVersion', title: 'Terms of Service',
-    desc: 'The terms that govern your use of Craft MadeBy.' },
+    desc: 'The terms that govern your use of Knitlo.' },
   { file: 'community-guidelines.html', list: '_guidelines', version: '_kGuidelinesVersion', title: 'Community Guidelines',
-    desc: 'How we keep Craft MadeBy kind, safe and respectful.' },
+    desc: 'How we keep Knitlo kind, safe and respectful.' },
 ];
 
 const template = (p, version, sections) => `<!DOCTYPE html>
@@ -67,7 +67,7 @@ const template = (p, version, sections) => `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${p.title} · Craft MadeBy</title>
+  <title>${p.title} · Knitlo</title>
   <meta name="description" content="${p.desc}" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,7 +105,7 @@ const template = (p, version, sections) => `<!DOCTYPE html>
 </head>
 <body>
   <div class="wrap">
-    <header><div class="logo-wrap"><img src="/logo.svg" alt="Craft MadeBy" class="logo-img" /></div><div class="brand">Craft MadeBy</div></header>
+    <header><div class="logo-wrap"><img src="/images/brand/knitlo-wordmark.png" alt="Knitlo" class="logo-img" style="height:30px;width:auto" /></div></header>
     <h1>${p.title}</h1>
     <div class="updated">${esc(version)}</div>
     <div class="card">
@@ -118,7 +118,7 @@ ${sections.map((s) => (s.title ? `\n      <h2>${esc(s.title)}</h2>\n      ` : ' 
         <a href="terms.html">Terms of Service</a>
         <a href="community-guidelines.html">Community Guidelines</a>
       </nav>
-      <footer>Questions? Contact us at <a href="mailto:support@craftmadeby.com">support@craftmadeby.com</a> · © Craft MadeBy</footer>
+      <footer>Questions? Contact us at <a href="mailto:support@knitlo.com">support@knitlo.com</a> · © Knitlo</footer>
     </div>
   </div>
 </body>

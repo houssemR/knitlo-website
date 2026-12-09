@@ -40,7 +40,7 @@ export default function Panel() {
               <span className="em-line">The seat is earned.</span>
             </h2>
             <p className="lede">
-              Craft MadeBy does not decide what counts as handmade — the people
+              Knitlo does not decide what counts as handmade — the people
               who make things here do. Certification is voted on by crafters who
               have proved their own work first, and every one of them started
               exactly where you are now.

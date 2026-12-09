@@ -51,7 +51,7 @@ export default function Making() {
           <div className="making-shots reveal reveal-delay-2">
             <figure className="making-shot making-shot--a">
               <div className="device"><div className="device-screen">
-                <img src="/images/app/project.webp" alt="A project page in Craft MadeBy, with its steps and photos" loading="lazy" width="640" height="1421" />
+                <img src="/images/app/project.webp" alt="A project page in Knitlo, with its steps and photos" loading="lazy" width="640" height="1421" />
               </div></div>
             </figure>
             <figure className="making-shot making-shot--b">

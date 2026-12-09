@@ -13,12 +13,12 @@
 
 :root {
   /* ---- the material ---- */
-  --porcelain:   #FBF6EC;  /* the paper everything sits on */
+  --porcelain:   #FAF2EE;  /* the paper everything sits on */
   --porcelain-d: #F4EEE0;  /* a second sheet, for insets */
   --celadon:     #CFDCC8;  /* cut cloth */
   --celadon-d:   #BFD0B7;
-  --sage:        #5C7359;  /* the one dark cloth; deepened for AA body text */
-  --sage-tile:   #78907A;  /* the app's brand tile, unchanged */
+  --sage:        #4D6450;  /* Knitlo sage — the one dark cloth; 6:1 under paper */
+  --sage-tile:   #4D6450;  /* Knitlo's icon ground */
   --pine:        #1F3326;  /* ink */
   --pine-soft:   #35492F;
   --honey:       #E3B964;  /* thread and points */
@@ -27,7 +27,7 @@
   --brick:       #9B3A2E;  /* the seal. Twice on the page, no more. */
 
   /* ---- ink ---- */
-  --ink:         #26221C;
+  --ink:         #1C1917;
   --ink-soft:    #4A4A40;
   --ink-mute:    #6E7268;
   --on-sage:     #F6F1E6;
@@ -43,7 +43,7 @@
   --lift-4: 0 34px 80px rgba(40, 44, 34, 0.18);
 
   /* ---- type ---- */
-  --display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
   --body:    'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --tag:     'Outfit', -apple-system, sans-serif;
 
@@ -76,13 +76,13 @@ ul, ol { list-style: none; }
    one thing that makes a heading here unmistakably this brand's. */
 h1, h2, h3 {
   font-family: var(--display);
-  font-weight: 700;
-  line-height: 1.03;
-  letter-spacing: -0.018em;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   color: var(--pine);
   text-wrap: balance;
 }
-.em-line { display: block; font-style: italic; font-weight: 500; }
+.em-line { display: block; font-weight: 600; color: var(--sage); }
 .h-xl { font-size: clamp(2.7rem, 7vw, 4.9rem); }
 .h-lg { font-size: clamp(2.1rem, 4.6vw, 3.3rem); }
 .h-md { font-size: clamp(1.25rem, 2vw, 1.55rem); }

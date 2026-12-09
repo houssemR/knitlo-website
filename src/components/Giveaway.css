@@ -87,7 +87,7 @@
 
 .give-quote {
   font-family: var(--display);
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(1.1rem, 2vw, 1.4rem);
   color: var(--pine-soft);
   text-align: center;

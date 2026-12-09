@@ -43,7 +43,7 @@ export default function Corner() {
                 src="/videos/hats.mp4"
                 poster="/videos/hats-poster.jpg"
                 autoPlay muted loop playsInline
-                aria-label="Trying on hats in Craft MadeBy and dyeing them different colours"
+                aria-label="Trying on hats in Knitlo and dyeing them different colours"
               />
             </div></div>
             <span className="chip chip--honey corner-chip">Try it on · dye it</span>
