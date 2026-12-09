@@ -51,12 +51,12 @@ export default function Making() {
           <div className="making-shots reveal reveal-delay-2">
             <figure className="making-shot making-shot--a">
               <div className="device"><div className="device-screen">
-                <img src="/images/app/project.webp" alt="A project page in Knitlo, with its steps and photos" loading="lazy" width="640" height="1421" />
+                <img src="/images/app/project.webp" alt="A finished piece in Knitlo: its photo, the maker’s seal, Certified Handmade and Given Away stamps, and the steps in photos" loading="lazy" width="640" height="1437" />
               </div></div>
             </figure>
             <figure className="making-shot making-shot--b">
               <div className="device"><div className="device-screen">
-                <img src="/images/app/record.webp" alt="The per-step stopwatch recording time on a project" loading="lazy" width="640" height="1421" />
+                <img src="/images/app/record.webp" alt="Recording time and rows on a step: the clock running and 46 rows counted" loading="lazy" width="640" height="1437" />
               </div></div>
             </figure>
             <span className="chip chip--honey making-chip">Time &amp; rows</span>

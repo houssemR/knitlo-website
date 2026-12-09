@@ -49,12 +49,12 @@ export default function Proof() {
             <div className="proof-stage">
               <figure className="proof-shot proof-shot--a">
                 <div className="device"><div className="device-screen">
-                  <img src="/images/app/portfolio.webp" alt="A Knitlo portfolio with hours honed, masterpieces and a Certified Handmade seal" loading="lazy" width="640" height="1421" />
+                  <img src="/images/app/portfolio.webp" alt="A Knitlo portfolio: hours honed, masterpieces, reactions, handmade pieces and the Crafter-to-Leader ladder" loading="lazy" width="640" height="1437" />
                 </div></div>
               </figure>
               <figure className="proof-shot proof-shot--b">
                 <div className="device"><div className="device-screen">
-                  <img src="/images/app/giveaway.webp" alt="A wrapped giveaway in Knitlo" loading="lazy" width="640" height="1421" />
+                  <img src="/images/app/giveaway.webp" alt="The Gifts page in Knitlo: how a giveaway works, and a baby suit given to Oscar" loading="lazy" width="640" height="1437" />
                 </div></div>
               </figure>
 

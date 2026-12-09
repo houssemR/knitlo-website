@@ -10,9 +10,9 @@ const STEPS = [
     body: 'A giveaway can only start from a completed project — one with its steps and its recorded hours already in place. There is nothing to give away until the making is done.' },
   { who: 'You',  title: 'Wrap it up',
     body: 'Choose the piece and write what its next owner should know. Pick the paper, the bow and the confetti, then publish it.' },
-  { who: 'You',  title: 'Post it to Giveaways',
-    body: 'It appears in the Giveaways tab for the whole community. Nothing here is for sale and no money changes hands — this is a gift.' },
-  { who: 'They', title: 'Crafters ask for it',
+  { who: 'You',  title: 'Offer it to your friends',
+    body: 'Post it to your friends’ feed and any of them can ask for it — or send it straight to one person as a direct gift. Nothing here is for sale and no money changes hands — this is a gift.' },
+  { who: 'They', title: 'Friends ask for it',
     body: 'Every request arrives with a message. You can look at who is asking and what they make before you decide anything.' },
   { who: 'You',  title: 'You choose who it goes to',
     body: 'Pick one. Everyone else is told kindly, and the piece is marked as spoken for.' },
@@ -42,12 +42,12 @@ export default function Giveaway() {
             <div className="give-shots">
               <figure className="give-shot give-shot--a">
                 <div className="device"><div className="device-screen">
-                  <img src="/images/app/gift.webp" alt="The wrapping wizard in Knitlo: choosing a bow and a colour before publishing a giveaway" loading="lazy" width="640" height="1421" />
+                  <img src="/images/app/gift.webp" alt="The wrapping wizard in Knitlo: a baby suit wrapped in pink ribbon at the final review, before it is published" loading="lazy" width="640" height="1437" />
                 </div></div>
               </figure>
               <figure className="give-shot give-shot--b">
                 <div className="device"><div className="device-screen">
-                  <img src="/images/app/giveaway.webp" alt="The Giveaways tab, where offered pieces are listed for the community" loading="lazy" width="640" height="1421" />
+                  <img src="/images/app/giveaway.webp" alt="The Gifts page, with how a giveaway works and the history of what you have given" loading="lazy" width="640" height="1437" />
                 </div></div>
               </figure>
             </div>

@@ -55,26 +55,26 @@ export default function Hero() {
           <div className="hero-screens">
             <figure className="hero-phone hero-phone--l">
               <div className="device"><div className="device-screen">
-                <img src="/images/app/theme.webp" alt="" width="640" height="1421" loading="eager" />
+                <img src="/images/app/theme.webp" alt="" width="640" height="1437" loading="eager" />
               </div></div>
             </figure>
             <figure className="hero-phone hero-phone--c">
               <div className="device"><div className="device-screen">
                 <img
-                  src="/images/app/workshop.webp"
-                  alt="The Knitlo workshop, showing finished pieces from other crafters"
-                  width="640" height="1421" loading="eager" fetchPriority="high"
+                  src="/images/app/market.webp"
+                  alt="The Knitlo Market: patterns from makers, free and paid, each with its photo, maker and price"
+                  width="640" height="1437" loading="eager" fetchPriority="high"
                 />
               </div></div>
             </figure>
             <figure className="hero-phone hero-phone--r">
               <div className="device"><div className="device-screen">
-                <img src="/images/app/counting.webp" alt="" width="640" height="1421" loading="eager" />
+                <img src="/images/app/counting.webp" alt="" width="640" height="1437" loading="eager" />
               </div></div>
             </figure>
           </div>
           <span className="chip hero-chip hero-chip--hours">124 hours honed</span>
-          <span className="chip chip--honey hero-chip hero-chip--rows">8 rows counted</span>
+          <span className="chip chip--honey hero-chip hero-chip--rows">52 rows counted</span>
         </div>
       </div>
 

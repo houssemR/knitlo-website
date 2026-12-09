@@ -8,9 +8,9 @@ import './Market.css';
 const CARDS = [
   { img: '/images/market/colourwork-bag.webp', title: 'Bingo Snowflake chart', meta: 'Knitting · Intermediate', price: '30 kr',
     alt: 'A phone showing a snowflake colourwork chart, propped against a bag beside two balls of yarn' },
-  { img: '/images/market/phone-bag.webp', title: 'Everyday blue sweater', meta: 'Knitting · Beginner', price: 'Free',
+  { img: '/images/market/phone-bag.webp', title: 'Blue phone bag', meta: 'Knitting · Beginner', price: 'Free',
     alt: 'Blue knitting on the needles next to a phone counting rows' },
-  { img: '/images/market/tree-bag.webp', title: 'Snowflake mittens', meta: 'Knitting · Intermediate', price: '45 kr',
+  { img: '/images/market/tree-bag.webp', title: 'Christmas tree phone bag', meta: 'Knitting · Intermediate', price: '45 kr',
     alt: 'A snowflake chart on a phone, with yarn, at the foot of a tree' },
 ];
 
@@ -32,6 +32,7 @@ export default function Market() {
     <section className="section" id="market">
       <div className="container">
         <div className="patch patch--paper market-patch reveal">
+          <div className="market-top">
           <div className="market-head head head--wide">
             <span className="tag tag--quiet">The market</span>
             <h2 className="h-lg">
@@ -43,6 +44,22 @@ export default function Market() {
               photos, the yarn — is already a pattern. Press Sell and another
               maker can buy it, read it in the app and make their own.
             </p>
+          </div>
+
+          {/* The shop's two sides: a pattern on sale, and the same pattern
+              open in the reader of someone who bought it. */}
+          <div className="market-shots">
+            <figure className="market-shot market-shot--a">
+              <div className="device"><div className="device-screen">
+                <img src="/images/app/listing.webp" alt="A pattern in the Knitlo Market: a baby suit with a cable panel by Nora, 45 kr, rated 4.7, with Preview and Buy" loading="lazy" width="640" height="1437" />
+              </div></div>
+            </figure>
+            <figure className="market-shot market-shot--b">
+              <div className="device"><div className="device-screen">
+                <img src="/images/app/reader.webp" alt="The same pattern in the reader: the materials, a Check my shelf button, the tools and techniques, and Start making" loading="lazy" width="640" height="1437" />
+              </div></div>
+            </figure>
+          </div>
           </div>
 
           <ul className="market-cards" aria-label="Patterns in the Knitlo market">

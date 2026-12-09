@@ -57,7 +57,7 @@ export default function Counter() {
                   <img
                     src="/images/app/counting.webp"
                     alt="Night mode in Knitlo: a single large row count on a black screen"
-                    loading="lazy" width="640" height="1421"
+                    loading="lazy" width="640" height="1437"
                   />
                 </div></div>
               </figure>

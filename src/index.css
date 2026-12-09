@@ -213,8 +213,14 @@ main > .section:first-of-type { padding-top: var(--gap); }
 .chip--cloth { background: var(--celadon); }
 
 /* ---- DEVICE ----
-   Real prod captures in honest phone chrome. The capture is 1236x2745
-   including the app's own top bar, so the screen keeps that exact ratio. */
+   Real app captures in honest phone chrome. Since the Knitlo switch the
+   captures come from the web build, which has no status bar, so each one
+   carries a plain strip in its own top-bar colour above the app (640x1437)
+   and the island sits in that strip, never on the page title. The island
+   is sized from the phone's own width (a margin percentage and an aspect
+   ratio, both width-based), so it stays in the strip at every phone size.
+   No container query here: size containment collapses a phone that takes
+   its width from its content, like the hats film. */
 .device {
   position: relative;
   border-radius: clamp(24px, 3.2vw, 38px);
@@ -227,7 +233,7 @@ main > .section:first-of-type { padding-top: var(--gap); }
   border-radius: clamp(19px, 2.5vw, 30px);
   overflow: hidden;
   background: #141813;
-  aspect-ratio: 1236 / 2745;
+  aspect-ratio: 640 / 1437;
 }
 .device-screen > img,
 .device-screen > video {
@@ -239,11 +245,12 @@ main > .section:first-of-type { padding-top: var(--gap); }
   content: '';
   position: absolute;
   z-index: 2;
-  top: clamp(11px, 1.4vw, 18px);
+  top: 0;
+  margin-top: 4.4%;
   left: 50%;
   transform: translateX(-50%);
-  width: 24%;
-  height: clamp(9px, 1.15vw, 14px);
+  width: 26%;
+  aspect-ratio: 7.6;
   border-radius: 999px;
   background: #141813;
   pointer-events: none;

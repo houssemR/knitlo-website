@@ -3,11 +3,10 @@ import './Corner.css';
 import { ALL_HATS, HAT_COLLECTIONS } from './hats';
 
 const MASCOTS = [
-  { img: 'purl.png',   name: 'Yarnia',  craft: 'Knitting & Crochet' },
-  { img: 'spool.png',  name: 'Spoolie', craft: 'Sewing & Textiles' },
+  { img: 'purl.png',   name: 'Yarnia',  craft: 'Knitting' },
+  { img: 'picot.png',  name: 'Picot',   craft: 'Crochet' },
   { img: 'hoopla.png', name: 'Hoopla',  craft: 'Embroidery' },
-  { img: 'pinch.png',  name: 'Potsy',   craft: 'Clay & Ceramics' },
-  { img: 'bijou.png',  name: 'Bijou',   craft: 'Jewelry & Beading' },
+  { img: 'spool.png',  name: 'Spoolie', craft: 'Sewing' },
 ];
 
 const FACTS = [
@@ -83,7 +82,7 @@ export default function Corner() {
         </div>
 
         <div className="corner-mascots reveal">
-          <p className="corner-mascots-label">Five themes, five companions — or none at all</p>
+          <p className="corner-mascots-label">Four themes, four companions — or none at all</p>
           <ul>
             {MASCOTS.map((m) => (
               <li key={m.name}>
