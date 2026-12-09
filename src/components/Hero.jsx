@@ -2,13 +2,12 @@ import { useEffect } from 'react';
 import './Hero.css';
 import { AppleLogo, PlayLogo } from './Icons';
 
-/* The six craft categories the app ships, as scraps pinned along the thread. */
+/* The four craft categories the app ships (plus Others), as scraps pinned along the thread. */
 const CRAFTS = [
-  ['Knitting & Crochet', ''],
-  ['Sewing & Textiles', ' chip--honey'],
-  ['Embroidery & Needlework', ''],
-  ['Clay & Ceramics', ' chip--cloth'],
-  ['Jewelry & Beading', ''],
+  ['Knitting', ''],
+  ['Crochet', ' chip--honey'],
+  ['Embroidery', ''],
+  ['Sewing', ' chip--cloth'],
   ['…or a craft of your own', ' chip--honey'],
 ];
 

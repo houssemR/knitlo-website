@@ -18,7 +18,7 @@ const RULES = [
   { icon: <IconPeople size={20} />, title: 'Three leaders, never the maker',
     body: 'Each request goes to three Inspiring Leaders at once, chosen from whoever is carrying the lightest load that day.' },
   { icon: <IconSeal size={20} />, title: 'Who work your craft',
-    body: 'A reviewer must hold a certified piece in the same craft as the one they are judging. Potters judge pottery.' },
+    body: 'A reviewer must hold a certified piece in the same craft as the one they are judging. Knitters judge knitting.' },
   { icon: <IconVote size={20} />, title: 'The majority decides',
     body: 'Two votes settle it, approve or decline. A decline comes with a written reason, sent back to the maker.' },
   { icon: <IconStopwatch size={20} />, title: 'Seven days to answer',

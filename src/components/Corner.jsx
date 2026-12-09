@@ -11,7 +11,7 @@ const MASCOTS = [
 ];
 
 const FACTS = [
-  ['5',  'questions a day', 'A fresh round every morning — stitch lore, clay facts, the history of your own craft. Right answers earn points.'],
+  ['5',  'questions a day', 'A fresh round every morning — stitch lore, yarn facts, the history of your own craft. Right answers earn points.'],
   ['7',  'days in a row',   'Play seven days running and the streak pays a ten-point bonus. Miss a day and it simply starts again.'],
   ['26', 'card cloths',     'Dress the portfolio card people see when they visit you — a yarn basket, a mitten line, a tulip bunch.'],
 ];
