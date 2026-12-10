@@ -72,7 +72,7 @@ const template = (p, version, sections) => `<!DOCTYPE html>
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg:#CFDCC8; --card:#FBF6EC; --ink:#26221C; --muted:#6E7268;
@@ -86,10 +86,10 @@ const template = (p, version, sections) => `<!DOCTYPE html>
     header{display:flex;align-items:center;gap:12px;padding:8px 0 28px}
     .logo-wrap{width:40px;height:40px;display:flex}
     .logo-img{width:40px;height:40px;border-radius:22%}
-    .brand{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:19px;letter-spacing:-.01em;color:var(--pine)}
-    h1{font-family:'Playfair Display',Georgia,serif;font-size:40px;line-height:1.05;margin:8px 0 6px;font-weight:700;letter-spacing:-.015em;color:var(--pine)}
+    .brand{font-family:'Outfit',system-ui,sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em;color:var(--pine)}
+    h1{font-family:'Outfit',system-ui,sans-serif;font-size:40px;line-height:1.05;margin:8px 0 6px;font-weight:700;letter-spacing:-.03em;color:var(--pine)}
     .updated{color:var(--muted);font-size:14px;margin-bottom:28px}
-    h2{font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:34px 0 8px;font-weight:700;color:var(--pine)}
+    h2{font-family:'Outfit',system-ui,sans-serif;font-size:22px;margin:34px 0 8px;font-weight:700;color:var(--pine)}
     p{margin:0 0 14px}
     ul{margin:0 0 14px;padding-left:22px}
     li{margin:4px 0}

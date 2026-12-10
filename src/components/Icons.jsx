@@ -1,4 +1,3 @@
-/* eslint-disable react/prop-types */
 /**
  * Knitlo icon set — one hand: 24×24, 1.6 stroke, round caps,
  * currentColor. Calm "workshop tool" line icons replacing the old emoji.
@@ -104,7 +103,7 @@ export const IconVote = (p) => (
   <I {...p}><rect x="4.5" y="4.5" width="15" height="15" rx="3" /><path d="m8.4 12.4 2.5 2.5 4.7-5.4" /></I>
 );
 
-/* ---- honors & certification ---- */
+/* ---- honours and the handmade stamp ---- */
 export const IconSeal = (p) => (
   <I {...p}><circle cx="12" cy="9.8" r="5.8" /><circle cx="12" cy="9.8" r="2.5" /><path d="m8.8 14.6-1.4 5.9 4.6-2.4 4.6 2.4-1.4-5.9" /></I>
 );
@@ -140,6 +139,31 @@ export const IconMegaphone = (p) => (
 );
 export const IconLeaf = (p) => (
   <I {...p}><path d="M5 19.5C5 9.5 12 5 20 4.5c.5 8-3.5 15-13.5 15" /><path d="M5 19.5c2-5.2 5.8-9.1 10.8-11.3" /></I>
+);
+
+/* ---- money and the market ---- */
+export const IconBank = (p) => (
+  <I {...p}><path d="M3.5 9.2 12 4.5l8.5 4.7" /><path d="M4.5 9.5h15M6 9.5v8M10 9.5v8M14 9.5v8M18 9.5v8M3.8 20h16.4M4.5 17.5h15" /></I>
+);
+export const IconTag = (p) => (
+  <I {...p}><path d="M3.8 12.6V5.3a1.5 1.5 0 0 1 1.5-1.5h7.3l7.8 7.8a1.5 1.5 0 0 1 0 2.1l-7.3 7.3a1.5 1.5 0 0 1-2.1 0l-7.2-7.4Z" /><circle cx="8.4" cy="8.4" r="1.5" /></I>
+);
+export const IconCheck = (p) => (
+  <I {...p}><path d="m5 12.6 4.4 4.4L19 7.4" /></I>
+);
+export const IconEye = (p) => (
+  <I {...p}><path d="M2.8 12s3.4-6.2 9.2-6.2 9.2 6.2 9.2 6.2-3.4 6.2-9.2 6.2S2.8 12 2.8 12Z" /><circle cx="12" cy="12" r="2.8" /></I>
+);
+export const IconBook = (p) => (
+  <I {...p}><path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16V4.5Z" /><path d="M5 16a3.5 3.5 0 0 1 3.5-3.5H19M9 8h6" /></I>
+);
+/* The Knitlo igloo, filled: the mark on the handmade stamp. */
+export const IconIgloo = ({ size = 20, className = '', ...rest }) => (
+  <svg viewBox="0 0 128 70" width={size * 1.8} height={size} className={`icn ${className}`} aria-hidden="true" {...rest}>
+    <path d="M4 64 A46 56 0 0 1 96 64 Z" fill="currentColor" />
+    <path d="M39 65 V53 A11 11 0 0 1 61 53 V65 Z" fill="#fff" opacity=".9" />
+    <circle cx="103" cy="45" r="18" fill="currentColor" opacity=".55" />
+  </svg>
 );
 
 /* ---- platforms ---- */

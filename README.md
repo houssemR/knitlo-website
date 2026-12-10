@@ -1,87 +1,88 @@
-# Craft MadeBy — Website
+# Knitlo — Website
 
-Static marketing website for the **Craft MadeBy** app, built with React + Vite.
-
-## One-time setup (before deploying)
-
-The images need to be copied from local sources into `public/images/` before building. Run:
-
-```bash
-node copy-assets.cjs
-```
-
-This populates `public/images/` with all the craft photos, the handmade stamp, and the app logo.
-
-> ⚠️ The `copy-assets.cjs` script reads from local paths on this machine. After running it once, commit the `public/images/` folder to your repo so Netlify can use them.
-
-## Development
+The marketing site for **Knitlo**, the journal for everything you make by
+hand: React 18 + Vite 5, pre-rendered at build time so the page is complete
+without JavaScript, then hydrated.
 
 ```bash
 npm install
-node copy-assets.cjs   # only needed once
-npm run dev
+npm run dev      # local dev server
+npm run build    # vite build + SSR build + tools/prerender.mjs -> dist/
+npm run lint     # eslint, zero warnings
+npm test         # builds, then checks the build (see below)
 ```
 
-## Deploy to Netlify
+Every outside address the page uses (stores, YouTube, social, the support
+mailbox and the contact-form endpoint) lives in **`src/links.js`**. Change it
+there; the tests fail if a component writes its own YouTube link.
 
-1. Run `node copy-assets.cjs` locally
-2. Commit everything (including `public/images/`) to Git
-3. Push to GitHub and connect the repo to Netlify
-4. Netlify will auto-detect the `netlify.toml` and run `npm run build`
+## Tests
 
-The build command is: `npm run build`  
-The publish directory is: `dist`
+`npm test` (`tests/run.mjs`) builds the site and then needs no network:
+
+- banned words: "maker(s)", "Craft MadeBy", "certif-" (the Christmas campaign
+  pages and their press releases are exempt: they are dated pages under the
+  old name, still edited on main);
+- no italics, no Playfair;
+- every internal `href`/`src`/`#anchor` in every built page resolves; every
+  `<img>` has `alt`, and every home-page image has `width` and `height`;
+- the process section has its four steps in order (make, stamp, sell, paid);
+- the YouTube link is the `src/links.js` constant; the contact form posts to
+  support@knitlo.com; title/description/Open Graph/Twitter tags say Knitlo;
+- `.well-known` app-link files, legal pages, Stripe return pages and the 404
+  are in the build; the text inks pass WCAG AA;
+- in headless Chromium against a local server, with every outside request
+  answered locally: no horizontal overflow and no console errors at 360x800
+  and 1440x900, the mobile menu opens and closes, the thread reaches all four
+  steps (and is drawn at once under reduced motion), `/m/<code>` shows the
+  crafter card, unknown addresses get the 404, and the Stripe and legal pages
+  open.
+
+The browser checks need Playwright's Chromium (`npx playwright install
+chromium` once). They are not in the deploy workflow on purpose.
 
 ## The design
 
-Porcelain paper with panels of cloth laid on it and stitched down. Every
-coloured block on the page is one construct — `.patch` in `src/index.css` — a
-panel with a running stitch set in from its edge, and the thread runs between
-them so the page reads as pieced together. Do not add a second border
-treatment; the patch is the whole idea.
+The app after login is a paper journal, and the site is cut from the same
+paper: warm dotted paper, white cards held on with washi tape, ink stamps,
+kraft tags tied on with twine as buttons, the green wax seal with the igloo.
+The pieces live in `src/components/Journal.jsx` (Tape, Stamp, JTag,
+StoreTags, Phone) and the tokens at the top of `src/index.css`.
 
-Palette and faces come from the app's own store pages. Two tokens exist only
-because of contrast: `--sage #5C7359` is deeper than the store pages' `#78907A`
-because these panels carry body text, and `--honey-l` is honey light enough to
-be *type* on that sage — plain `--honey` measures 2.8:1 there and is for
-backgrounds only.
+Hard rules: Outfit 600 headings at -0.035em, Hanken Grotesk text, no italics
+anywhere, every text colour AA on the paper it sits on. Say "crafters", never
+"makers"; "the handmade stamp", never a certif- word; "project" for what you
+make, "chart" for the stitch grid, "pattern" only for what is sold.
 
 ## Motion
 
-One behaviour, everywhere: the stitch being sewn. A thread draws itself in
-when it reaches the viewport, and whatever hangs off it lands as the needle
-passes. Four classes, one IntersectionObserver in `src/hooks.js`:
+One idea: a thread is sewn through the crafter's journey
+(`src/components/Journey.jsx`, `#journey`) as you scroll, and each step's
+stamp presses down when the thread reaches it. The path is computed from the
+step nodes, drawn by a scroll-linked dash offset that never unpicks, with a
+needle at its tip. Everything else only settles into place, through one
+IntersectionObserver (`useReveal` in `src/hooks.js`). Under
+`prefers-reduced-motion` the thread is drawn and every stamp shown at once.
 
-| class | what it does |
-|---|---|
-| `reveal` | a block rises into place; `reveal--left` / `reveal--right` arrive from a side |
-| `sew` | a thread draws itself; `sew--down` for vertical |
-| `pop` | something small lands — a hat on the shelf, a knot on a thread |
-| `press` | the wax seal comes down slightly large and settles |
-
-**The clip must never sit on the observed element.** A `clip-path` also clips
-that element's intersection rect, so a thread that starts fully clipped never
-reports as visible and never gets told to draw. `.sew` is an unclipped host
-that paints nothing; its `::after` carries the stitches and the clip. Any new
-thread has to follow that shape.
-
-The row counter is the one number that counts up (`useCounter`), because that
-section is about a number going up.
-
-Everything is off under `prefers-reduced-motion`, and the page has to be
-complete with it off — the review check below asserts that.
+The page also renders without JavaScript: the hidden states are gated on an
+`html.js` class set by an inline script.
 
 ## App screens, hats and the social card
 
-The screens on the page are real prod captures, taken for the store listings
-and kept in the app repo under `promo/public/shots`. Two scripts pull them
-across; both drive the Playwright that already lives in the app repo, because
+The screens on the page are real captures of the app. The plain phone
+screens come from the store shots in the app repo
+(`promo/shots/knitlo/phone`); a few (`project-stamp`, `portfolio-leader`,
+`selling`, `gift`, `giveaway`, `widget`) were captured or retouched by hand
+and are not regenerated. The scripts use this repo's own Playwright, because
 there is no sharp or ImageMagick on this machine.
 
 ```
-node tools/resize-screens.mjs   # promo shots  -> public/images/app/*.webp
-node tools/make-og.mjs          # Play feature -> public/images/og-card.jpg
+node tools/resize-screens.mjs   # store shots -> public/images/app/*.webp
+node tools/make-seal.mjs        # the app's completion stamp -> public/images/seal.png
+node tools/make-og.mjs          # renders the 1200x630 social card with the site's own CSS
 ```
+
+`make-og.mjs` loads Google Fonts, so it needs the network; nothing else here does.
 
 The forty hats in the Your-corner shelf are the app's own art, copied from
 `assets/images/hats` and retightened so each hat fills its tile:
@@ -93,9 +94,9 @@ node tools/crop-hats.mjs        # rewrites each viewBox to the drawing's bounds
 `src/components/hats.js` lists the eight collections in the app's own order
 (`lib/data/studio_rewards.dart`). If a hat is added there, add it here too.
 
-## The two screen recordings
+## The screen recording
 
-`public/videos/hats.mp4` and `feed.mp4` are real captures of the prod app, not
+`public/videos/hats.mp4` is a real capture of the prod app, not
 mockups. The pipeline, run from the app repo:
 
 1. Serve the prod web build and sign in, saving the session:
@@ -108,15 +109,13 @@ mockups. The pipeline, run from the app repo:
    re-encode to constant 30fps (`SiteHatsFull`), then a trim of that
    (`SiteHats`). Remotion carries its own encoder; there is no ffmpeg here.
 
-Re-shoot whenever the screens change. The old `theme.mp4` and `hero-app.mp4`
-were deleted because they predated the wardrobe and showed a Theme tab with no
-costume card.
+Re-shoot whenever the screens change. Only `hats.mp4` is on the page now.
 
 ## Reviewing a change
 
 ```
-npm run build && npx vite preview --port 4173
-node tools/shoot.mjs desktop shot.png     # or: mobile
+npm run build && npx vite preview --port 4179
+node tools/shoot.mjs desktop shot.png     # or: mobile (390), small (360), tablet
 node tools/slice.mjs shot.png ./slices 6  # tall page -> readable chunks
 ```
 

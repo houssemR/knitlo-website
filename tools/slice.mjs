@@ -1,8 +1,8 @@
 // Slices a tall full-page screenshot into reviewable chunks.
 //   node tools/slice.mjs <shot.png> <outDir> [chunks]
-import { createRequire } from 'node:module';
-const require_ = createRequire(import.meta.url);
-const { chromium } = require_('C:/Users/houss/.gemini/antigravity-ide/scratch/madeby/tool/webtest/node_modules/playwright');
+
+
+import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 

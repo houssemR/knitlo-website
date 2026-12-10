@@ -1,49 +1,45 @@
 import { useRef } from 'react';
-import { useReveal, useCounter } from '../hooks';
+import { useCounter } from '../hooks';
 import './Counter.css';
+import { Phone, Stamp, Tape } from './Journal';
 
 const POINTS = [
-  ['Count where the work is', 'The counter lives on the step you are actually knitting, so row 42 of the sleeve stays with the sleeve.'],
-  ['A second counter for repeats', 'Raglan every 4th row, cable every 8th. Add a repeat counter beside the main one and let it keep its own place.'],
-  ['Night mode', 'One enormous number on black. Tap anywhere to count — no hunting for a button in a dark room.'],
-  ['On your home screen', 'An Android and iOS widget with the row count, the timer and plus and minus. Count without unlocking the app.'],
+  ['Count where the work is', 'The counter lives on the step you are knitting, so row 42 of the sleeve stays with the sleeve.'],
+  ['A second counter for repeats', 'Raglan every 4th row, a cable every 8th. Add a repeat counter beside the main one and let it keep its own place.'],
+  ['A stopwatch on the same step', 'Start it when you pick the work up. The hours add up on the step and on the project, so you know what it really took.'],
+  ['Night mode, and your home screen', 'One enormous number on black: tap anywhere to count. Or count from the widget on Android and iPhone without opening the app.'],
 ];
 
 export default function Counter() {
-  useReveal();
   const rows = useRef(null);
   useCounter(rows, 42);
 
   return (
-    <section className="section" id="counter">
+    <section className="section counter" id="counter" aria-labelledby="counter-title">
       <div className="container">
-        <div className="patch patch--dark counter-patch reveal">
+        <div className="counter-board">
+          <Tape tone="butter" className="counter-tape counter-tape--l" />
+          <Tape tone="sky" className="counter-tape counter-tape--r" />
           <div className="counter-grid">
             <div className="counter-copy">
-              <div className="counter-head head">
-                <span className="tag tag--honey">Row counter</span>
-                <h2 className="h-lg">
-                  Never lose
-                  <span className="em-line">your row.</span>
-                </h2>
+              <header className="section-head reveal">
+                <Stamp ink="paper">Row counter and stopwatch</Stamp>
+                <h2 className="h-lg" id="counter-title">Never lose your row.</h2>
                 <p className="lede">
-                  Put the phone down mid-row, pick it up three days later, and
-                  the count is still where you left it — on the step, with the
-                  timer and the photos, not on a scrap of paper in the yarn
-                  basket.
+                  Put the work down mid-row, pick it up three days later, and the
+                  count is where you left it: on the step, with the time and the
+                  photos, not on a scrap of paper in the yarn basket.
                 </p>
-              </div>
+              </header>
 
-              {/* Row 42 of the sleeve — the number the copy refers to,
-                  climbing to it. */}
-              <p className="counter-tally">
-                <b ref={rows} aria-hidden="true">0</b>
-                <span>rows on this sleeve, still counted</span>
+              <p className="counter-tally" aria-label="42 rows on this sleeve, still counted">
+                <b ref={rows} aria-hidden="true">42</b>
+                <span aria-hidden="true">rows on this sleeve,<br />still counted</span>
               </p>
 
               <dl className="counter-list">
                 {POINTS.map(([k, v], i) => (
-                  <div key={k} className={`counter-item reveal reveal-delay-${i + 1}`}>
+                  <div key={k} className={`reveal reveal-d${i + 1}`}>
                     <dt>{k}</dt>
                     <dd>{v}</dd>
                   </div>
@@ -51,30 +47,21 @@ export default function Counter() {
               </dl>
             </div>
 
-            <div className="counter-stage">
-              <figure className="counter-phone">
-                <div className="device"><div className="device-screen">
-                  <img
-                    src="/images/app/counting.webp"
-                    alt="Night mode in Knitlo: a single large row count on a black screen"
-                    loading="lazy" width="640" height="1437"
-                  />
-                </div></div>
-              </figure>
+            <div className="counter-stage reveal reveal-d2">
+              <Phone
+                className="counter-phone"
+                src="/images/app/counting.webp"
+                alt="Night mode in Knitlo: one large row count on a black screen, tap anywhere to count"
+                height={1437}
+              />
               <figure className="counter-widget">
+                <img src="/images/app/widget.webp" alt="The Knitlo home-screen widget: the project, the step, a timer, a Raglan repeat counter at 2 of 4, the row count, and minus, pause and plus" loading="lazy" width="760" height="669" />
                 <figcaption>On your home screen</figcaption>
-                <img
-                  src="/images/app/widget.webp"
-                  alt="The Knitlo home-screen widget showing a row count, a timer and plus and minus buttons"
-                  loading="lazy" width="760" height="669"
-                />
               </figure>
-              <span className="chip chip--cloth counter-chip">Night mode</span>
             </div>
           </div>
         </div>
       </div>
-      <span className="thread sew sew--down" aria-hidden="true" />
     </section>
   );
 }

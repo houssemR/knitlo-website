@@ -2,109 +2,126 @@
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 100;
-  transition: background 0.3s var(--ease), box-shadow 0.3s var(--ease),
-              backdrop-filter 0.3s var(--ease);
+  transition: background .3s var(--ease), box-shadow .3s var(--ease);
 }
-.nav--scrolled {
-  background: rgba(251, 246, 236, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 1px 0 var(--line);
+.nav--scrolled, .nav--open {
+  background: rgba(250, 242, 238, .92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(77, 100, 80, .14);
 }
 .nav-inner {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: var(--s3);
-  min-height: 68px;
+  gap: 1.4rem;
+  min-height: 70px;
 }
-.nav-brand { display: inline-flex; align-items: center; gap: 0.65rem; margin-right: auto; white-space: nowrap; }
-.nav-logo { width: 34px; height: 34px; }
-.nav-name {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 1.16rem;
-  letter-spacing: -0.015em;
-  color: var(--pine);
-}
-.nav-links { display: flex; align-items: center; gap: clamp(0.9rem, 2.2vw, 1.9rem); }
+.nav-brand { margin-right: auto; display: inline-flex; padding: 6px 0; }
+.nav-wordmark { height: 30px; width: auto; }
+
+.nav-links { display: flex; align-items: center; gap: clamp(.9rem, 1.9vw, 1.7rem); }
 .nav-links a {
-  padding-block: 4px;
-  font-family: var(--tag);
-  font-size: 0.92rem;
+  position: relative;
+  font-family: var(--display);
   font-weight: 500;
-  color: var(--pine);
-  opacity: 0.78;
+  font-size: .95rem;
+  color: var(--ink);
   white-space: nowrap;
-  transition: opacity 0.2s;
+  padding-block: 6px;
 }
-.nav-links a:hover { opacity: 1; }
-.nav-ribbon {
-  background: var(--sage);
-  color: var(--on-sage);
-  font-family: var(--tag);
-  font-size: 0.84rem;
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='%23F4A38C' stroke-width='1.8'/%3E%3C/svg%3E") repeat-x 0 0 / 12px 6px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease);
 }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-cta {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: .95rem;
+  color: #fff;
+  background: var(--evergreen);
+  padding: .7rem 1.3rem;
+  border-radius: 999px;
+  transition: background .2s, transform .2s var(--ease);
+  white-space: nowrap;
+}
+.nav-cta:hover { background: var(--sage); transform: translateY(-1px); }
+.nav-cta-mobile, .nav-burger { display: none; }
+
+.nav-ribbon { background: var(--evergreen); color: #F3EDE4; font-family: var(--display); font-size: .86rem; }
 .nav-ribbon-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem 1rem;
-  padding-block: 0.42rem;
+  gap: .2rem 1rem;
+  padding-block: .4rem;
   text-align: center;
 }
-.nav-ribbon-links { display: inline-flex; gap: 0.9rem; }
+.nav-ribbon-links { display: inline-flex; gap: .9rem; }
 .nav-ribbon-links a {
-  color: var(--honey-l);
+  color: #F6D98A;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.nav-ribbon-short { display: none; }
-@media (max-width: 520px) {
+@media (max-width: 560px) {
+  .nav-ribbon { font-size: .8rem; }
   .nav-ribbon-more { display: none; }
-  .nav-ribbon-short { display: inline; }
-  .nav-ribbon-links { gap: 0.7rem; }
+  .nav-ribbon-links { gap: .7rem; }
 }
-.nav-cta { padding: 0.62rem 1.35rem; font-size: 0.9rem; }
-.nav-cta-mobile, .nav-burger { display: none; }
 
-/* Seven links need about 1040px on one line; below that the burger takes
-   over, rather than letting "Row counter" break onto two lines. */
-@media (max-width: 1060px) {
+/* Seven links need about 1090px on one line; below that the menu button
+   takes over rather than letting a label break. */
+@media (max-width: 1100px) {
   .nav-cta { display: none; }
   .nav-burger {
     display: grid;
     gap: 5px;
-    padding: 8px 4px;
+    width: 44px; height: 44px;
+    place-content: center;
+    margin-right: -8px;
+    border-radius: 8px;
   }
   .nav-burger span {
     display: block;
     width: 22px; height: 2px;
     border-radius: 2px;
-    background: var(--pine);
+    background: var(--ink);
+    transition: transform .25s var(--ease), opacity .2s;
   }
+  .nav--open .nav-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav--open .nav-burger span:nth-child(2) { opacity: 0; }
+  .nav--open .nav-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .nav-links {
     position: absolute;
-    top: 100%; left: 0; right: 0;
+    top: 100%;
+    left: calc(-1 * var(--gutter));
+    right: calc(-1 * var(--gutter));
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background: var(--porcelain);
-    box-shadow: var(--lift-3);
+    background: var(--paper);
+    box-shadow: 0 18px 30px -18px rgba(60, 40, 20, .35);
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.32s var(--ease);
+    visibility: hidden;
+    transition: max-height .32s var(--ease), visibility 0s .32s;
   }
-  .nav-links.is-open { max-height: 520px; }
+  .nav-links.is-open { max-height: 80vh; overflow-y: auto; visibility: visible; transition: max-height .32s var(--ease); }
   .nav-links a {
-    padding: 0.95rem clamp(1.1rem, 4vw, 2rem);
-    border-top: 1px solid var(--line);
-    font-size: 1rem;
-    opacity: 1;
+    padding: 1rem var(--gutter);
+    border-top: 1px solid rgba(77, 100, 80, .14);
+    font-size: 1.05rem;
   }
-  .nav-cta-mobile { display: block; font-weight: 700; color: var(--pine); }
+  .nav-links a::after { display: none; }
+  .nav-cta-mobile { display: block; font-weight: 700; color: var(--evergreen) !important; }
 }
-
-/* Knitlo's wordmark replaces the tile + name (2026-12-09). */
-.nav-wordmark { height: 29px; width: auto; display: block; }

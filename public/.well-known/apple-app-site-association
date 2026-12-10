@@ -13,7 +13,7 @@
         "components": [
           {
             "/": "/m/*",
-            "comment": "Maker profile links: craftmadeby.com/m/<INVITE-CODE>"
+            "comment": "Crafter profile links: knitlo.com/m/<INVITE-CODE>"
           },
           {
             "/": "/stripe/*",

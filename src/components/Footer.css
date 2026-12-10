@@ -1,196 +1,69 @@
 .footer {
-  background: var(--ink);
-  color: var(--porcelain);
+  margin-top: clamp(2rem, 5vw, 4rem);
+  background-color: var(--evergreen);
+  background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  color: #DCE6D8;
+  padding-top: clamp(3.5rem, 7vw, 5.5rem);
 }
-
-.footer-inner {
+.footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: var(--s6);
-  padding: var(--gap) var(--s4) var(--s6);
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
 }
-
-/* Brand column */
-.footer-brand-col {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s2);
+.footer-wordmark { width: 150px; height: auto; }
+.footer-tagline { font-family: var(--display); font-weight: 600; font-size: 1.25rem; letter-spacing: -.02em; color: #FAF2EE; margin-top: 1.2rem; max-width: 22ch; line-height: 1.25; }
+.footer-line { font-size: .95rem; margin-top: .5rem; color: #C9D6C4; }
+.footer-stores { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.3rem; }
+.footer-store {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-family: var(--display); font-weight: 600; font-size: .9rem;
+  color: #FAF2EE;
+  border: 1.5px solid rgba(250, 242, 238, .35);
+  padding: .55rem 1rem;
+  border-radius: 999px;
+  min-height: 44px;
+  transition: background .2s, border-color .2s;
 }
-
-.footer-logo {
-  width: 40px; height: 40px;
-  transition: transform 0.3s var(--ease);
-}
-.footer-logo:hover { transform: rotate(-8deg); }
-
-.footer-brand-name {
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--porcelain);
-  letter-spacing: -0.02em;
-}
-
-.footer-brand-tagline {
-  font-size: 0.875rem;
-  color: rgba(241, 233, 216, 0.5);
-  line-height: 1.6;
-  max-width: 240px;
-}
-
-.footer-store-links {
-  display: flex;
-  gap: 0.625rem;
-  flex-wrap: wrap;
-  margin-top: var(--s2);
-}
-
-.footer-store-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0.5rem 1rem;
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: var(--r-full);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: rgba(241, 233, 216, 0.8);
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
-}
-
-.footer-store-btn:hover {
-  background: rgba(255,255,255,0.14);
-  color: var(--porcelain);
-  transform: translateY(-2px);
-}
-
-/* Link columns */
-.footer-links-col h4 {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: rgba(241, 233, 216, 0.4);
-  margin-bottom: var(--s3);
-}
-
-.footer-links-col ul {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-}
-
-.footer-links-col a {
-  font-size: 0.875rem;
-  color: rgba(241, 233, 216, 0.65);
-  transition: color 0.2s ease;
-}
-
-.footer-links-col a:hover {
-  color: var(--porcelain);
-}
-
-/* Bottom bar */
-.footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.07);
-}
-
-.footer-bottom .container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: var(--s3);
-  padding-bottom: var(--s3);
-}
-
-.footer-copy, .footer-made {
-  font-size: 0.78rem;
-  color: rgba(241, 233, 216, 0.35);
-}
-
-@media (max-width: 900px) {
-  .footer-inner { grid-template-columns: 1fr 1fr; gap: var(--s5); }
-  .footer-brand-col { grid-column: 1 / -1; }
-}
-
-@media (max-width: 600px) {
-  .footer-inner { grid-template-columns: 1fr; }
-  .footer-bottom .container { flex-direction: column; gap: 0.5rem; text-align: center; }
-}
-
-/* The closing seam, between the link columns and the copyright bar. */
-.footer-seam {
-  margin: var(--s5) auto var(--s4);
-  width: min(100%, 38rem);
-}
-
-/* Social links — same pill vocabulary as the store buttons, circular so the
-   brand marks read as marks rather than as labelled buttons. */
-.footer-social {
-  display: flex;
-  gap: 0.625rem;
-  list-style: none;
-  margin: var(--s2) 0 0;
-  padding: 0;
-}
-
+.footer-store:hover { background: rgba(250, 242, 238, .1); border-color: rgba(250, 242, 238, .7); }
+.footer-social { display: flex; gap: .5rem; margin-top: 1.2rem; }
 .footer-social-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-full);
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(241, 233, 216, 0.75);
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  color: #FAF2EE;
+  background: rgba(250, 242, 238, .08);
+  transition: background .2s;
 }
-
-.footer-social-link:hover,
-.footer-social-link:focus-visible {
-  background: rgba(255, 255, 255, 0.14);
-  color: var(--porcelain);
-  transform: translateY(-2px);
+.footer-social-link:hover { background: rgba(250, 242, 238, .18); }
+.footer-col h2 {
+  font-family: var(--display);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #F6D98A;
+  margin-bottom: 1rem;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .footer-social-link { transition: background 0.2s ease, color 0.2s ease; }
-  .footer-social-link:hover,
-  .footer-social-link:focus-visible { transform: none; }
-}
-
-/* Target size: the bare inline links were 18px tall. */
-.footer-links-col ul a { display: inline-block; padding-block: 4px; }
-
-/* The page no longer has a standing download block, so these are the close.
-   They read as real buttons now, not as afterthoughts in a link list. */
-.footer-cta-line {
-  font-family: var(--tag);
+.footer-col li + li { margin-top: .55rem; }
+.footer-col a { font-size: .97rem; color: #E6EEE3; transition: color .2s; overflow-wrap: anywhere; }
+.footer-col a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.footer :where(a):focus-visible { outline-color: #F6D98A; }
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-block: 1.5rem;
+  border-top: 1px solid rgba(250, 242, 238, .16);
   font-size: .88rem;
-  color: rgba(241, 233, 216, .62);
-  margin-top: -.2rem;
+  color: #C9D6C4;
 }
-.footer-store-links { gap: .6rem; margin-top: .35rem; }
-.footer-store-btn {
-  font-family: var(--tag);
-  font-weight: 600;
-  font-size: .92rem;
-  padding: .72rem 1.35rem;
-  border-radius: var(--r-full);
-  background: var(--porcelain);
-  color: var(--ink);
-  border: none;
-  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
 }
-.footer-store-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.28); }
-.footer-store-btn + .footer-store-btn {
-  background: transparent;
-  color: var(--porcelain);
-  border: 1.5px solid rgba(251, 246, 236, .3);
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr; }
 }
-.footer-store-btn + .footer-store-btn:hover { background: rgba(251,246,236,.1); }
-
-/* Knitlo's wordmark, paper letters for the ink ground (2026-12-09). */
-/* align-self keeps the flex column from stretching it sideways. */
-.footer-wordmark { height: 32px; width: auto; align-self: flex-start; display: block; margin-bottom: 0.4rem; }

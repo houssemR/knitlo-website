@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
-import { useReveal } from '../hooks';
 import './Contact.css';
+import { CONTACT_ENDPOINT, SUPPORT_EMAIL } from '../links';
+import { Stamp, Tape } from './Journal';
+import { IconCheck, IconHourglass } from './Icons';
 
 const TOPICS = [
   'Report a bug / technical issue',
   'Account & sign-in',
   'Payments & Premium',
-  'Handmade certification',
+  'Selling patterns & payouts',
+  'The handmade stamp',
   'Report content or a user',
   'Feature request',
   'Feedback about the app',
@@ -49,7 +52,6 @@ async function quotaTicket(checkOnly) {
 // The app links here as: https://knitlo.com/?email=<email>&name=<account>#contact
 // so the sender's email and Knitlo account name arrive pre-filled.
 export default function Contact() {
-  useReveal();
   const [form, setForm] = useState({ name: '', email: '', topic: '', message: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error | limited
 
@@ -87,9 +89,9 @@ export default function Contact() {
       return;
     }
     try {
-      // FormSubmit relays the submission to support@knitlo.com — no
+      // FormSubmit relays the submission to the support inbox — no
       // backend needed on this static site.
-      const res = await fetch('https://formsubmit.co/ajax/support@knitlo.com', {
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -108,31 +110,34 @@ export default function Contact() {
   }
 
   const mailtoHref =
-    'mailto:support@knitlo.com' +
+    `mailto:${SUPPORT_EMAIL}` +
     `?subject=${encodeURIComponent(`[Knitlo] ${form.topic || 'Contact'}`)}` +
     `&body=${encodeURIComponent(
       `Account name: ${form.name}\nEmail: ${form.email}\nTopic: ${form.topic}\n\n${form.message}`,
     )}`;
 
   return (
-    <section className="contact-section" id="contact">
-      <div className="container">
-        <div className="patch patch--cloth contact-inner reveal">
-          <div className="contact-head">
-            <span className="tag tag--quiet">Support</span>
-            <h2 className="h-lg contact-title">
-              Something wrong,
-              <span className="em-line">or something to say?</span>
-            </h2>
-            <p className="contact-sub">
-              A question, a bug, an idea or a review — we read all of it, and it goes
-              straight to the support inbox rather than into a queue.
-            </p>
-          </div>
+    <section className="section contact" id="contact" aria-labelledby="contact-title">
+      <div className="container contact-grid">
+        <header className="section-head contact-head reveal">
+          <Stamp ink="blue">Support</Stamp>
+          <h2 className="h-lg" id="contact-title">
+            Something wrong, <span className="sage">or something to say?</span>
+          </h2>
+          <p className="lede">
+            A question, a bug, an idea or a review: we read all of it, and it
+            goes straight to the support inbox rather than into a queue.
+          </p>
+          <p className="contact-mail">
+            Or write to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+          </p>
+        </header>
 
+        <div className="contact-sheet sheet reveal reveal-d2">
+          <Tape tone="sky" className="contact-tape" />
           {status === 'limited' ? (
             <div className="contact-success" role="status">
-              <div className="contact-success-icon contact-limited-icon">🌙</div>
+              <div className="contact-success-icon contact-limited-icon"><IconHourglass size={26} /></div>
               <h3>We’ve reached today’s message limit</h3>
               <p>
                 Our inbox takes up to 100 messages a day and today’s are all used up.
@@ -141,7 +146,7 @@ export default function Contact() {
             </div>
           ) : status === 'sent' ? (
             <div className="contact-success" role="status">
-              <div className="contact-success-icon">✓</div>
+              <div className="contact-success-icon"><IconCheck size={26} /></div>
               <h3>Message sent</h3>
               <p>Thanks for reaching out — we’ll get back to you at {form.email || 'your email'}.</p>
             </div>
@@ -205,11 +210,11 @@ export default function Contact() {
               {status === 'error' && (
                 <p className="contact-error">
                   Sending failed — please try again, or email us directly at{' '}
-                  <a href={mailtoHref}>support@knitlo.com</a>.
+                  <a href={mailtoHref}>{SUPPORT_EMAIL}</a>.
                 </p>
               )}
 
-              <button type="submit" className="btn btn-primary contact-submit" disabled={status === 'sending'}>
+              <button type="submit" className="contact-submit" disabled={status === 'sending'}>
                 {status === 'sending' ? 'Sending…' : 'Send message'}
               </button>
             </form>

@@ -1,89 +1,91 @@
-import { useEffect } from 'react';
 import './Hero.css';
-import { AppleLogo, PlayLogo } from './Icons';
+import { Phone, Stamp, StoreTags, Tape } from './Journal';
 
-/* The four craft categories the app ships (plus Others), as scraps pinned along the thread. */
+/* The four crafts the app ships, each with the companion that comes with
+   its theme (the same four the app's welcome screen shows). */
 const CRAFTS = [
-  ['Knitting', ''],
-  ['Crochet', ' chip--honey'],
-  ['Embroidery', ''],
-  ['Sewing', ' chip--cloth'],
-  ['…or a craft of your own', ' chip--honey'],
+  { craft: 'Knitting', mascot: 'Yarnia', img: 'purl', w: 262, tape: 'leaf' },
+  { craft: 'Crochet', mascot: 'Picot', img: 'picot', w: 356, tape: 'butter' },
+  { craft: 'Embroidery', mascot: 'Hoopla', img: 'hoopla', w: 242, tape: 'lilac' },
+  { craft: 'Sewing', mascot: 'Spoolie', img: 'spool', w: 270, tape: 'sky' },
 ];
 
-export default function Hero() {
-  useEffect(() => {
-    document.querySelectorAll('.hero-in').forEach((el, i) =>
-      setTimeout(() => el.classList.add('is-in'), 90 + i * 95),
-    );
-  }, []);
+const JOURNEY = ['Make', 'Get stamped', 'Sell', 'Get paid'];
 
+export default function Hero() {
   return (
     <header className="hero" id="top">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <span className="tag hero-in">Knitting · Crochet · Every craft</span>
+          <Stamp className="hero-eyebrow">Knitting · Crochet · Embroidery · Sewing</Stamp>
 
-          <h1 className="h-xl hero-title hero-in">
-            Every piece<br />starts with
-            <span className="em-line">one photo.</span>
+          <h1 className="h-xl hero-title">
+            <span className="hero-line">Make it by hand.</span>
+            <span className="hero-line">Get it <span className="hero-stamped">stamped</span>.</span>
+            <span className="hero-line sage">Sell the pattern.</span>
           </h1>
 
-          <p className="lede hero-in">
-            Knitlo is the journal for everything you make by hand. Count
-            the rows, record the real hours, keep the photos in order — then
-            sell the pattern of what you made, or buy one from another maker.
+          <p className="lede hero-lede">
+            Knitlo is the journal for everything you make by hand. Photograph
+            every step, count the rows, time the work. Experienced crafters
+            give it the handmade stamp, and the stamp lets you sell the
+            pattern, paid to your own bank account through Stripe.
           </p>
 
-          <div className="hero-ctas hero-in">
-            <a href="https://apps.apple.com/app/id6792596703" target="_blank" rel="noopener" className="btn btn-primary">
-              <AppleLogo size={17} /> App Store
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.craftmadeby.app" target="_blank" rel="noopener" className="btn btn-outline">
-              <PlayLogo size={17} /> Google Play
-            </a>
-          </div>
+          <StoreTags className="hero-stores" />
 
-          <p className="hero-note hero-in">
-            Free · iPhone, iPad &amp; Android · <strong>12 languages</strong> ·
-            Premium free for 14 days
-          </p>
+          <a className="hero-path" href="#journey">
+            <span className="sr-only">How it works: </span>
+            <ol aria-hidden="true">
+              {JOURNEY.map((s, i) => (
+                <li key={s}><b>{i + 1}</b>{s}</li>
+              ))}
+            </ol>
+            <span className="hero-path-go">See how it works</span>
+          </a>
+
+          <p className="hero-note">Free on iPhone, iPad and Android · in 12 languages</p>
         </div>
 
-        {/* The first patch: three screens laid on cloth and sewn down. */}
-        <div className="patch patch--cloth hero-patch hero-in">
-          <div className="hero-screens">
-            <figure className="hero-phone hero-phone--l">
-              <div className="device"><div className="device-screen">
-                <img src="/images/app/theme.webp" alt="" width="640" height="1437" loading="eager" />
-              </div></div>
-            </figure>
-            <figure className="hero-phone hero-phone--c">
-              <div className="device"><div className="device-screen">
-                <img
-                  src="/images/app/market.webp"
-                  alt="The Knitlo Market: patterns from makers, free and paid, each with its photo, maker and price"
-                  width="640" height="1437" loading="eager" fetchPriority="high"
-                />
-              </div></div>
-            </figure>
-            <figure className="hero-phone hero-phone--r">
-              <div className="device"><div className="device-screen">
-                <img src="/images/app/counting.webp" alt="" width="640" height="1437" loading="eager" />
-              </div></div>
-            </figure>
-          </div>
-          <span className="chip hero-chip hero-chip--hours">124 hours honed</span>
-          <span className="chip chip--honey hero-chip hero-chip--rows">52 rows counted</span>
+        {/* A page of the journal: two real screens taped onto kraft, the
+            wax seal pressed beside them. */}
+        <div className="hero-collage">
+          <div className="hero-board" aria-hidden="true" />
+          <Phone
+            className="hero-phone hero-phone--back"
+            src="/images/app/market.webp"
+            alt="The Knitlo Market, stamped Now open: patterns written by crafters in the app, a wildflower embroidery hoop for 40 kr and a baby suit for 45 kr"
+            height={1385}
+            eager
+          />
+          <Phone
+            className="hero-phone hero-phone--front"
+            src="/images/app/project-stamp.webp"
+            alt="Nora's finished project in Knitlo: the baby suit with her wax seal, the Handmade and Given away stamps, Download PDF and On sale 45 kr"
+            eager
+          >
+            <Tape tone="butter" className="hero-phone-tape" />
+          </Phone>
+          <img className="hero-seal" src="/images/seal.png" alt="" width="440" height="440" />
+          <span className="note hero-note-steps" aria-hidden="true">10 steps · 2 d 17 h</span>
+          <Stamp ink="ochre" className="hero-sale" aria-hidden="true">On sale</Stamp>
         </div>
       </div>
 
-      {/* The thread leaves the hero and carries the craft scraps with it. */}
-      <div className="container hero-crafts hero-in">
-        <ul className="hero-craft-list">
-          {CRAFTS.map(([name, tone]) => (
-            <li key={name}><span className={'chip' + tone}>{name}</span></li>
+      <div className="container">
+        <ul className="hero-crafts" aria-label="The four crafts in Knitlo">
+          {CRAFTS.map((c, i) => (
+            <li key={c.craft} className="hero-craft" style={{ '--i': i }}>
+              <Tape tone={c.tape} className="hero-craft-tape" />
+              <img src={`/images/mascots/${c.img}.webp`} alt="" width={c.w} height="360" loading="lazy" />
+              <span className="hero-craft-name">{c.craft}</span>
+              <span className="hero-craft-mascot">with {c.mascot}</span>
+            </li>
           ))}
+          <li className="hero-craft hero-craft--own" style={{ '--i': 4 }}>
+            <span className="hero-craft-name">…or a craft of your own</span>
+            <span className="hero-craft-mascot">file it under Others</span>
+          </li>
         </ul>
       </div>
     </header>

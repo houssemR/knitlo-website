@@ -1,95 +1,179 @@
 .hero {
-  /* + 2.1rem for the Christmas ribbon in the navbar; drop it with the ribbon. */
-  padding-top: calc(clamp(7rem, 11vw, 9.5rem) + 2.1rem);
-  padding-bottom: clamp(2rem, 4vw, 3rem);
+  /* + the Christmas ribbon above the bar; drop the 2.2rem with the ribbon. */
+  padding-top: calc(clamp(6.5rem, 10vw, 8.5rem) + 2.2rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
   overflow: hidden;
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
   align-items: center;
 }
-.hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s3); }
-.hero-title { margin-block: .1em -.04em; }
-.hero-title .em-line { color: var(--pine-soft); }
-.hero-ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .25rem; }
-.hero-note { font-family: var(--tag); font-size: .9rem; color: var(--ink-soft); }
-.hero-note strong { color: var(--pine); font-weight: 600; }
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem; }
+.hero-eyebrow { font-size: .7rem; --r: -1.5deg; }
+.hero-title { display: flex; flex-direction: column; gap: .06em; }
+.hero-line { display: block; }
 
-/* ---- the patch of cloth the screens are sewn onto ---- */
-.hero-patch { --pad: clamp(1.6rem, 3.2vw, 2.6rem); }
-.hero-screens {
+/* "stamped", inked onto the headline. It stays a word in the sentence. */
+.hero-stamped {
+  display: inline-block;
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: center;
-  gap: 3%;
+  color: var(--sage);
+  padding: 0 .16em .04em;
+  margin: 0 .02em;
+  border: .055em solid currentColor;
+  border-radius: .14em;
+  outline: .022em solid color-mix(in srgb, currentColor 70%, transparent);
+  outline-offset: -.12em;
+  transform: rotate(-3deg);
+  line-height: 1;
 }
-.hero-phone { margin: 0; transition: transform .5s var(--ease); }
-.hero-phone--c { z-index: 3; transform: translateY(-3%); }
-.hero-phone--l { z-index: 2; transform: rotate(-6deg) translate(8%, 6%) scale(.9); }
-.hero-phone--r { z-index: 2; transform: rotate(6deg) translate(-8%, 6%) scale(.9); }
-.hero-patch:hover .hero-phone--l { transform: rotate(-8deg) translate(5%, 4%) scale(.92); }
-.hero-patch:hover .hero-phone--r { transform: rotate(8deg) translate(-5%, 4%) scale(.92); }
-
-/* The scraps sit ON the seam, half on the cloth and half off it. */
-.hero-chip { position: absolute; z-index: 5; }
-.hero-chip--hours { bottom: 11%; left: -5%; transform: rotate(-4deg); }
-.hero-chip--rows { top: 9%; right: -4%; transform: rotate(5deg); }
-
-/* ---- the craft scraps, on the thread that leaves the hero ---- */
-.hero-crafts { position: relative; margin-top: clamp(2rem, 4vw, 3rem); }
-.hero-crafts::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: clamp(1.1rem, 4vw, 2rem);
-  right: clamp(1.1rem, 4vw, 2rem);
-  border-top: 2px dashed var(--stitch);
+.js .hero-stamped { animation: hero-press .55s .5s cubic-bezier(.2, 1.35, .35, 1) both; }
+@keyframes hero-press {
+  from { opacity: 0; transform: scale(1.45) rotate(-10deg); }
+  to   { opacity: 1; transform: rotate(-3deg); }
 }
-.hero-craft-list {
-  position: relative;
+
+.hero-lede { max-width: 50ch; }
+.hero-stores { margin-top: .3rem; }
+
+/* The journey in four words, under the buttons: a promise the next
+   section keeps. */
+.hero-path {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding-top: 1.2rem;
+  border-top: 1.5px dashed rgba(77, 100, 80, .35);
+  width: 100%;
+  max-width: 34rem;
+}
+.hero-path ol { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; }
+.hero-path li {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: .95rem;
+  color: var(--ink);
+}
+.hero-path b {
+  display: grid;
+  place-items: center;
+  width: 1.55rem; height: 1.55rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--sage);
+  color: var(--sage);
+  font-size: .78rem;
+}
+.hero-path-go {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--evergreen);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: rgba(77, 100, 80, .4);
+  text-underline-offset: 4px;
+}
+.hero-path:hover .hero-path-go { text-decoration-color: var(--sage); }
+.hero-note { font-family: var(--display); font-size: .9rem; color: var(--pencil); }
+
+/* ---- the collage ---- */
+.hero-collage {
+  position: relative;
+  aspect-ratio: 1 / 1.02;
+  max-width: 640px;
+  width: 100%;
+  justify-self: end;
+}
+.hero-board {
+  position: absolute;
+  inset: 7% 4% 5% 9%;
+  border-radius: 6px;
+  background-color: var(--kraft);
+  background-image: radial-gradient(rgba(122, 92, 52, .16) 1px, transparent 1.4px);
+  background-size: 14px 14px;
+  transform: rotate(2.2deg);
+  box-shadow: var(--lift-2);
+}
+.hero-phone { position: absolute; width: 43%; }
+.hero-phone--back { left: 4%; top: 13%; transform: rotate(-7deg); }
+.hero-phone--front { left: 44%; top: 2%; width: 47%; transform: rotate(3.5deg); z-index: 2; }
+.hero-phone-tape { --tw: 34%; --th: 26px; --tr: -6deg; top: -11px; left: 33%; }
+.hero-seal {
+  position: absolute;
+  z-index: 3;
+  width: 25%;
+  left: 27%;
+  bottom: 3%;
+  filter: drop-shadow(0 10px 14px rgba(40, 30, 18, .3));
+}
+.js .hero-seal { animation: hero-seal .6s 1.05s cubic-bezier(.2, 1.3, .35, 1) both; }
+@keyframes hero-seal {
+  from { opacity: 0; transform: scale(1.5) rotate(-18deg); }
+  to   { opacity: 1; transform: rotate(-6deg); }
+}
+.hero-seal { transform: rotate(-6deg); }
+.hero-note-steps { position: absolute; z-index: 3; top: 5%; left: 2%; transform: rotate(-4deg); }
+.hero-sale {
+  position: absolute;
+  z-index: 3;
+  right: -1%;
+  bottom: 13%;
+  --r: -8deg;
+  --stamp-fill: rgba(255, 255, 255, .92);
+  font-size: .9rem;
+}
+
+/* ---- the four crafts, taped along the bottom of the page ---- */
+.hero-crafts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(.8rem, 2vw, 1.6rem);
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+.hero-craft {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: .15rem;
+  padding: 1.4rem 1rem 1.1rem;
+  background: var(--card);
+  border-radius: var(--r-card);
+  box-shadow: var(--lift-2);
+  transform: rotate(calc((var(--i) - 2) * .9deg));
+}
+.hero-craft:nth-child(even) { transform: rotate(calc(1.2deg - var(--i) * .2deg)); }
+.hero-craft img { height: clamp(78px, 8vw, 104px); width: auto; margin-bottom: .55rem; }
+.hero-craft-tape { --tw: 64px; --th: 20px; top: -9px; left: calc(50% - 32px); }
+.hero-craft-name { font-family: var(--display); font-weight: 600; font-size: 1.08rem; color: var(--ink); letter-spacing: -.02em; line-height: 1.2; }
+.hero-craft-mascot { font-size: .88rem; color: var(--pencil); }
+.hero-craft--own {
   justify-content: center;
-  gap: .55rem;
+  background: transparent;
+  box-shadow: none;
+  border: 2px dashed rgba(77, 100, 80, .4);
 }
-.hero-craft-list li { line-height: 0; }
 
-.hero-in { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-.hero-in.is-in { opacity: 1; transform: none; }
-
-@media (max-width: 940px) {
+@media (max-width: 1000px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-copy { align-items: center; text-align: center; }
-  .hero-copy .lede { max-width: 46ch; }
-  .hero-ctas { justify-content: center; }
-  .hero-patch { max-width: 540px; margin-inline: auto; width: 100%; }
+  .hero-collage { justify-self: center; max-width: 560px; }
+  .hero-crafts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 620px) {
-  .hero-screens { grid-template-columns: 1fr 1fr; gap: 5%; }
-  .hero-phone--l { display: none; }
-  .hero-phone--c { transform: rotate(-3deg); }
-  .hero-phone--r { transform: rotate(6deg) translate(-4%, 6%) scale(.94); }
-  .hero-chip { font-size: .74rem; padding: .35em .8em; }
-  .hero-chip--hours { left: -2%; }
-  .hero-chip--rows { right: -2%; }
-  /* Two rows of scraps read better hanging below the thread than through it. */
-  .hero-crafts::before { top: 0; }
-  .hero-craft-list { padding-top: 1.1rem; }
-}
-@media (prefers-reduced-motion: reduce) { .hero-in { opacity: 1; transform: none; } }
-
-/* The page opens by sewing the first patch down. It is the only motion that
-   runs without being scrolled to, so it sets what the rest of the page does. */
-.hero-patch::before {
-  animation: sew-patch 1.5s .45s cubic-bezier(.33, .02, .18, 1) both;
-}
-@keyframes sew-patch {
-  from { clip-path: inset(0 100% 0 0); }
-  to   { clip-path: inset(0 0 0 0); }
+@media (max-width: 640px) {
+  .hero-copy { gap: 1.3rem; }
+  .hero-eyebrow { font-size: .6rem; letter-spacing: .1em; }
+  .hero-crafts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 3rem; }
+  .hero-craft--own { grid-column: 1 / -1; padding-block: 1rem; }
+  .hero-note-steps { font-size: .78rem; }
+  .hero-sale { font-size: .72rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-patch::before { animation: none; }
+  .js .hero-stamped, .js .hero-seal { animation: none; }
 }

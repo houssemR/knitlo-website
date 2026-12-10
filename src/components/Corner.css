@@ -1,90 +1,70 @@
-.corner { display: grid; }
-.corner .container { display: grid; gap: clamp(2rem, 4vw, 3.2rem); }
-
 .corner-top {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
   align-items: center;
 }
-.corner-head { max-width: 56ch; }
-.corner-head .em-line { color: var(--pine-soft); }
-
-.corner-film { position: relative; max-width: 252px; margin-inline: auto; }
-.corner-film .device { transform: rotate(-2.5deg); }
-.corner-chip { position: absolute; z-index: 3; bottom: 4%; left: 50%; transform: translateX(-50%) rotate(-2deg); }
-
-/* Three facts on paper, divided by seams. The figure does the work. */
-.corner-facts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1.2rem, 3vw, 2.4rem);
-}
-.corner-fact { padding-top: 1.1rem; border-top: 2px dashed var(--stitch); }
+.corner-facts { margin-top: .8rem; width: 100%; border-top: 1px solid var(--rule); }
+.corner-facts li { display: flex; gap: 1.2rem; align-items: flex-start; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
 .corner-num {
-  display: block;
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(2.4rem, 4.4vw, 3.2rem);
-  line-height: .85;
-  color: var(--brick);
-  margin-bottom: .45rem;
+  font-size: 2.3rem;
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--ink-plum);
+  min-width: 2.4ch;
 }
-.corner-fact h3 { margin-bottom: .25rem; }
-.corner-fact p { color: var(--ink-soft); font-size: .94rem; }
+.corner-facts h3 { margin-bottom: .2rem; }
+.corner-facts p { font-size: .97rem; color: var(--ink-2); max-width: 50ch; }
 
-/* ---- the drawer ---- */
-.corner-tray { --pad: clamp(1.4rem, 3vw, 2.4rem); }
-.corner-tray-head { text-align: center; margin-bottom: 1.3rem; }
-.corner-tray-head p { color: var(--ink-soft); font-size: .94rem; }
+.corner-film { position: relative; justify-self: center; width: min(100%, 300px); }
+.corner-phone { transform: rotate(3deg); }
+.corner-phone .phone-screen { aspect-ratio: 640 / 1421; }
+.corner-phone video { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.corner-phone-tape { --tw: 86px; top: -11px; left: calc(50% - 43px); }
+.corner-note { position: absolute; left: -16%; bottom: 12%; transform: rotate(-5deg); z-index: 3; }
+
+.corner-tray {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.2rem, 4vw, 3rem) clamp(1.6rem, 3vw, 2.4rem);
+  transform: rotate(.3deg);
+}
+.corner-tray-tape { --tw: 116px; top: -12px; left: calc(50% - 58px); }
+.corner-tray-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; margin-bottom: 1.6rem; }
+.corner-tray-head p { color: var(--ink-2); font-size: .98rem; }
 .corner-hats {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: .55rem;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(.5rem, 1.5vw, 1.2rem);
 }
 .corner-hats li {
-  min-width: 0;
-  aspect-ratio: 1;
   display: grid;
   place-items: center;
-  padding: .45rem;
-  background: var(--porcelain);
-  border-radius: var(--r-sm);
-  box-shadow: var(--lift-1);
-  transition: transform .25s var(--ease);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paper);
+  padding: 14%;
 }
-.corner-hats li:hover { transform: translateY(-4px) rotate(-3deg); }
-/* The hover lift and the landing animation both want transform, so the
-   landing owns it until it is done. */
-.corner-hats li.pop:not(.visible):hover { transform: scale(.82) translateY(6px); }
 .corner-hats img { width: 100%; height: 100%; object-fit: contain; }
-.corner-collections { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1.1rem; }
-
-.corner-mascots { text-align: center; }
-.corner-mascots-label {
-  font-family: var(--tag);
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-  color: var(--honey-d);
-  margin-bottom: 1rem;
+.corner-collections { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.6rem; }
+.corner-collections li {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: .85rem;
+  padding: .35rem .85rem;
+  border-radius: 999px;
+  background: var(--sage-hint);
+  color: var(--evergreen);
 }
-.corner-mascots ul { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1rem, 3vw, 2.2rem); }
-.corner-mascots li { display: grid; justify-items: center; gap: .3rem; }
-.corner-mascots img { width: clamp(50px, 7vw, 66px); }
-.corner-mascots span { font-family: var(--tag); font-size: .78rem; font-weight: 600; color: var(--ink-soft); }
+.corner-collections li.is-premium { background: #F5E3B5; color: #5A4210; }
+.corner-collections li.is-premium::after { content: ' · Premium'; font-weight: 500; }
 
-@media (max-width: 940px) {
+@media (max-width: 980px) {
   .corner-top { grid-template-columns: 1fr; }
-  .corner-film { order: -1; }
+  .corner-film { width: min(70%, 280px); }
 }
-@media (max-width: 820px) {
-  .corner-hats { grid-template-columns: repeat(8, 1fr); }
-}
-@media (max-width: 660px) {
-  .corner-facts { grid-template-columns: 1fr; gap: 1rem; }
-}
-@media (max-width: 560px) {
-  .corner-hats { grid-template-columns: repeat(5, 1fr); gap: .4rem; }
+@media (max-width: 640px) {
+  .corner-hats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .corner-note { left: -10%; font-size: .78rem; }
 }

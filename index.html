@@ -3,25 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.className += ' js';</script>
 
     <!-- ===== PRIMARY SEO ===== -->
-    <title>Knitlo — Knitting &amp; Crochet Journal with Row Counter</title>
-    <meta name="description" content="The journal for everything you make by hand. A row counter that lives on the step you are knitting, a home-screen widget, real recorded hours, photos step by step — and Certified Handmade proof reviewed by the Expert Panel. Free, 12 languages, iPhone, iPad and Android." />
-    <meta name="keywords" content="craft madeby, row counter app, knitting row counter, crochet counter, stitch counter, knitting journal, crochet journal, knitting app, crochet app, handmade portfolio, craft tracker, embroidery app, sewing app, pottery app, jewelry making app, certified handmade" />
+    <title>Knitlo — Knitting &amp; Crochet Journal, Row Counter and Pattern Market</title>
+    <meta name="description" content="Record every project step by step with photos, a row counter and a stopwatch. Get the handmade stamp from a panel of experienced crafters, then sell the pattern and get paid to your bank through Stripe. Free on iPhone, iPad and Android." />
+    <meta name="keywords" content="knitlo, knitting app, crochet app, row counter app, knitting row counter, knitting journal, crochet journal, knitting chart designer, sell knitting patterns, embroidery app, sewing app, handmade stamp" />
     <meta name="author" content="Knitlo" />
+    <meta name="theme-color" content="#FAF2EE" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://knitlo.com/" />
 
     <!-- Pinterest domain ownership. Claiming the domain attributes every Pin
-         that links back to knitlo.com to the Knitlo account and
-         unlocks analytics for Pins other people create from the site. -->
+         that links back to the site to the account. -->
     <meta name="p:domain_verify" content="2168ca6357ce9d696cc42c2314c6c862" />
 
-    <!-- ===== FAVICON ===== -->
-    <!-- Search engines want a square icon sized in multiples of 48, and Bing
-         still looks for /favicon.ico at the root. The 512px launcher icon
-         satisfied neither, so results showed the wrong mark or none at all.
-         Regenerate with: node tools/make-favicons.mjs -->
+    <!-- ===== FAVICON =====
+         Square PNGs in multiples of 48 (and /favicon.ico at the root) for
+         search engines; the SVG is the Knitlo igloo on its sage tile.
+         Regenerate the PNGs with: node tools/make-favicons.mjs -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
@@ -29,26 +29,27 @@
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="apple-touch-icon" sizes="192x192" href="/favicon-192.png" />
 
-    <!-- ===== OPEN GRAPH (Facebook, WhatsApp, LinkedIn previews) ===== -->
+    <!-- ===== OPEN GRAPH (Facebook, WhatsApp, LinkedIn previews) =====
+         The card is drawn by: node tools/make-og.mjs -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://knitlo.com/" />
     <meta property="og:site_name" content="Knitlo" />
-    <meta property="og:title" content="Knitlo — Knitting &amp; Crochet Journal with Row Counter" />
-    <meta property="og:description" content="Count rows, record real hours, keep the photos in order — and end up with a portfolio that proves the work was yours." />
+    <meta property="og:title" content="Knitlo — Make it by hand. Get it stamped. Sell the pattern." />
+    <meta property="og:description" content="The journal for knitting, crochet, embroidery and sewing: every step photographed, rows counted, hours recorded. Earn the handmade stamp from experienced crafters, then sell the pattern, paid to your bank through Stripe." />
     <meta property="og:image" content="https://knitlo.com/images/og-card.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Knitlo — Handmade creator community app" />
+    <meta property="og:image:alt" content="Knitlo: make it by hand, get it stamped, sell the pattern. A finished knitted project in the app with its handmade stamp and wax seal." />
     <meta property="og:locale" content="en_US" />
 
-    <!-- ===== TWITTER CARD ===== -->
+    <!-- ===== TWITTER / X CARD ===== -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@craftmadeby" />
-    <meta name="twitter:title" content="Knitlo — Knitting &amp; Crochet Journal with Row Counter" />
-    <meta name="twitter:description" content="Count rows, record real hours, keep the photos in order — and end up with a portfolio that proves the work was yours." />
+    <meta name="twitter:title" content="Knitlo — Make it by hand. Get it stamped. Sell the pattern." />
+    <meta name="twitter:description" content="The journal for knitting, crochet, embroidery and sewing. Earn the handmade stamp from experienced crafters, then sell the pattern, paid to your bank through Stripe." />
     <meta name="twitter:image" content="https://knitlo.com/images/og-card.jpg" />
+    <meta name="twitter:image:alt" content="Knitlo: make it by hand, get it stamped, sell the pattern." />
 
-    <!-- ===== STRUCTURED DATA / JSON-LD (Google Rich Results) ===== -->
+    <!-- ===== STRUCTURED DATA ===== -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -58,18 +59,15 @@
           "@id": "https://knitlo.com/#website",
           "url": "https://knitlo.com/",
           "name": "Knitlo",
-          "description": "The app for handmade creators and artisans",
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://knitlo.com/?s={search_term_string}",
-            "query-input": "required name=search_term_string"
-          }
+          "description": "The journal for knitting, crochet, embroidery and sewing",
+          "publisher": { "@id": "https://knitlo.com/#organization" }
         },
         {
           "@type": "Organization",
           "@id": "https://knitlo.com/#organization",
           "name": "Knitlo",
           "url": "https://knitlo.com/",
+          "email": "support@knitlo.com",
           "logo": {
             "@type": "ImageObject",
             "url": "https://knitlo.com/images/logo_app.png",
@@ -77,22 +75,21 @@
             "height": 512
           },
           "sameAs": [
-            "https://craftmadeby.app"
+            "https://www.instagram.com/craft_madeby/",
+            "https://pinterest.com/socialcraftmadeby/",
+            "https://www.facebook.com/people/Craft-MadeBy/61594194715747/"
           ]
         },
         {
-          "@type": "SoftwareApplication",
+          "@type": "MobileApplication",
           "@id": "https://knitlo.com/#app",
           "name": "Knitlo",
-          "operatingSystem": ["iOS", "Android"],
+          "operatingSystem": "iOS, Android",
           "applicationCategory": "LifestyleApplication",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          "description": "The journal for everything you make by hand. A row counter that lives on the step you are knitting, a home-screen widget, real recorded hours, photos step by step — and Certified Handmade proof reviewed by the Expert Panel. Free, 12 languages, iPhone, iPad and Android.",
-          "screenshot": "https://knitlo.com/images/og-card.jpg"
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "description": "Record every project step by step with photos, a row counter and a stopwatch. Get the handmade stamp from a panel of experienced crafters, then sell the pattern and get paid to your bank through Stripe.",
+          "screenshot": "https://knitlo.com/images/og-card.jpg",
+          "publisher": { "@id": "https://knitlo.com/#organization" }
         }
       ]
     }
@@ -107,12 +104,12 @@
       gtag('config', 'G-Q3TCFYNE7T');
     </script>
 
-    <!-- ===== FONTS ===== -->
+    <!-- ===== FONTS =====
+         The app's own two faces: Outfit for headings, Hanken Grotesk for
+         text. Upright only: the page never sets italics. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- The app's own faces: Outfit for display, Hanken Grotesk for body —
-         the site and the app speak one typographic language. -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>

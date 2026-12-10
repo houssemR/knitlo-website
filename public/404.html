@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Knitlo</title>
+  <title>Knitlo · page not found</title>
   <meta name="robots" content="noindex">
   <!-- Link-preview tags for scrapers that land here (they don't run the
-       script below): a generic branded card. Per-maker previews need the
+       script below): a generic branded card. Per-crafter previews need the
        page served with a 200 from a host that can proxy /m/* (e.g. a
        Cloudflare Worker in front of GitHub Pages). -->
   <meta property="og:site_name" content="Knitlo">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="A maker on Knitlo">
-  <meta property="og:description" content="See their handmade pieces and connect with them in the app. Handmade · Documented · Celebrated.">
+  <meta property="og:title" content="A crafter on Knitlo">
+  <meta property="og:description" content="See their handmade projects and follow them in the Knitlo app.">
   <meta property="og:image" content="https://knitlo.com/images/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="A maker on Knitlo">
-  <meta name="twitter:description" content="See their handmade pieces and connect with them in the app.">
+  <meta name="twitter:title" content="A crafter on Knitlo">
+  <meta name="twitter:description" content="See their handmade projects and follow them in the Knitlo app.">
   <meta name="twitter:image" content="https://knitlo.com/images/og-card.jpg">
   <!--
-    GitHub Pages fallback for maker profile links (knitlo.com/m/<CODE>, and craftmadeby.com via its redirect site).
+    GitHub Pages fallback for crafter profile links (knitlo.com/m/<CODE>, and craftmadeby.com via its redirect site).
 
     The real page is server-rendered by the Supabase edge function
     `profile-card` (it carries the Open Graph tags that give the link a rich
@@ -30,13 +30,25 @@
     this 404 page fetches that HTML and shows it in place — visitors still
     see the card, QR and "Open in app"; only the social preview stays generic.
   -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet"><style>
-    body{margin:0;background:#CFDCC8;color:#1E1B19;font-family:'Hanken Grotesk',system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}
-    a{color:#1F3326;font-weight:600;text-underline-offset:3px}
-    .fallback{display:grid;justify-items:center;gap:14px}
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet"><style>
+    /* The journal's paper, a white card taped on, an ink stamp. No italics. */
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+      background:#FAF2EE radial-gradient(rgba(107,94,82,.16) 1px,transparent 1.3px) 0 0/22px 22px;
+      color:#1C1917;font-family:'Hanken Grotesk',system-ui,sans-serif;text-align:center;font-synthesis:none}
+    i,em,cite,address{font-style:normal}
+    a{color:#344C3D;font-weight:600;text-underline-offset:3px}
+    #msg{color:#6B5E52}
+    .fallback{position:relative;display:grid;justify-items:center;gap:14px;max-width:440px;padding:44px 34px 34px;
+      background:#fff;border-radius:6px;box-shadow:0 2px 4px rgba(60,40,20,.05),0 10px 24px -10px rgba(60,40,20,.22)}
+    .fallback::before{content:"";position:absolute;top:-12px;left:calc(50% - 48px);width:96px;height:26px;
+      background:#F2CE6B;opacity:.88;transform:rotate(-3deg)}
     .fallback img{width:56px;height:56px;border-radius:22%}
-    .fallback h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.05;letter-spacing:-.015em;color:#1F3326;margin:0}
-    .fallback p{margin:0;color:#4A4A40}
+    .stamp{display:inline-block;padding:3px;border:2px solid #4D6450;border-radius:9px;color:#4D6450;transform:rotate(-3deg);
+      font-family:'Outfit',system-ui,sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
+    .stamp span{display:block;border:1px solid rgba(77,100,80,.7);border-radius:6px;padding:.45em .85em .4em}
+    .fallback h1{font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.05;letter-spacing:-.035em;color:#1C1917;margin:0}
+    .fallback p{margin:0;color:#44403C;line-height:1.55}
   </style>
 </head>
 <body>
@@ -48,12 +60,13 @@
       var m = location.pathname.match(/^\/(m)\/([A-Za-z0-9-]{3,32})\/?$/);
       var msg = document.getElementById('msg');
       function card(title, note) {
-        return '<div class="fallback"><img src="/logo.svg" alt="">' +
+        return '<div class="fallback"><img src="/logo.svg" alt="Knitlo">' +
+               '<span class="stamp"><span>Knitlo</span></span>' +
                '<h1>' + title + '</h1><p>' + note + '</p>' +
                '<p><a href="/">Back to knitlo.com</a></p></div>';
       }
       if (!m) {
-        msg.innerHTML = card('Page not found', 'That address does not exist here.');
+        msg.innerHTML = card('Page not found', 'That page is not in the journal. It may have moved, or the link was mistyped.');
         return;
       }
       var kind = m[1], code = m[2].toUpperCase();
