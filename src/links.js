@@ -1,9 +1,9 @@
 /* Every address the page sends people to, in one place.
 
-   YOUTUBE: the channel is being renamed from @CraftMadeByApp to Knitlo
-   (2026-12-10). Change this one line when the new handle is confirmed —
-   the footer and the tests both read it from here. */
-export const YOUTUBE_URL = 'https://www.youtube.com/@knitlo';
+   YOUTUBE: the films live on the GuGo Studios channel (owner 2026-12-10:
+   the channel keeps its name through the Knitlo rename). The footer and
+   the tests both read it from here. */
+export const YOUTUBE_URL = 'https://www.youtube.com/@GuGoStudios';
 
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6792596703';
 // The Play package id stayed com.craftmadeby.app through the rename; ids,
