@@ -28,12 +28,22 @@ const SUPA_URL = 'https://yudqqdnpyguyekqcjvhr.supabase.co';
 const SUPA_ANON =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1ZHFxZG5weWd1eWVrcWNqdmhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODc3NzQsImV4cCI6MjA5Njg2Mzc3NH0.wUZORYqvm85-A9pnXUNc2DHluaPzhbLli8E6zp-UkF8';
 
+// fetch() has no timeout of its own: a relay that accepts the connection and
+// never answers (FormSubmit did on 2026-12-10) would leave the button on
+// "Sending…" for good. Give up after `ms` so the error line with the direct
+// email link shows instead.
+function fetchWithin(url, options, ms) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  return fetch(url, { ...options, signal: ctrl.signal }).finally(() => clearTimeout(timer));
+}
+
 // Returns true when today's quota still has room. p_check_only avoids
 // consuming a ticket for the on-load availability check. Fails OPEN: if the
 // check itself errors (RPC missing, network), the form stays usable.
 async function quotaTicket(checkOnly) {
   try {
-    const res = await fetch(`${SUPA_URL}/rest/v1/rpc/contact_form_ticket`, {
+    const res = await fetchWithin(`${SUPA_URL}/rest/v1/rpc/contact_form_ticket`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -41,7 +51,7 @@ async function quotaTicket(checkOnly) {
         Authorization: `Bearer ${SUPA_ANON}`,
       },
       body: JSON.stringify({ p_check_only: checkOnly }),
-    });
+    }, 6000);
     if (!res.ok) return true;
     return (await res.json()) !== false;
   } catch {
@@ -91,7 +101,7 @@ export default function Contact() {
     try {
       // FormSubmit relays the submission to the support inbox — no
       // backend needed on this static site.
-      const res = await fetch(CONTACT_ENDPOINT, {
+      const res = await fetchWithin(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -101,7 +111,7 @@ export default function Contact() {
           'Topic': form.topic,
           'Message': form.message,
         }),
-      });
+      }, 20000);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus('sent');
     } catch {
