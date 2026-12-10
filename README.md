@@ -21,8 +21,13 @@ there; the tests fail if a component writes its own YouTube link.
 `npm test` (`tests/run.mjs`) builds the site and then needs no network:
 
 - banned words: "maker(s)", "Craft MadeBy", "certif-" (the Christmas campaign
-  pages and their press releases are exempt: they are dated pages under the
-  old name, still edited on main);
+  pages are exempt: they are dated pages under the old name, still edited on
+  main);
+- the press pages (`/presse/` and its releases): no "certif-" or "maker(s)";
+  "Craft MadeBy" only in the dated rename notes (`data-rename-note`) and the
+  release titles as published (`data-historic`); every image is a file in
+  `public/`, the kit offers the Knitlo icon, wordmark and 8 store pages, and
+  `public/presse/billeder` holds nothing unused; Knitlo type, no Playfair;
 - no italics, no Playfair;
 - every internal `href`/`src`/`#anchor` in every built page resolves; every
   `<img>` has `alt`, and every home-page image has `width` and `height`;

@@ -1,0 +1,107 @@
+/* The press pages (/presse and its dated releases), cut from the Knitlo
+   journal without the React bundle: dotted paper, white cards with washi
+   tape, Outfit 600 headings at -0.035em, Hanken Grotesk text, no italics.
+   The tokens are copied from src/index.css; keep them in step.
+   The Christmas campaign pages keep their own /static/pages.css. */
+:root{
+  --paper:#FAF2EE; --paper-2:#F3E8E0; --card:#FFFFFF;
+  --sage:#4D6450; --evergreen:#344C3D; --sage-hint:#DFE9DB;
+  --ink:#1C1917; --ink-2:#44403C; --pencil:#6B5E52;
+  --tape-butter:#F2CE6B; --tape-leaf:#B8D8B0;
+  --line:rgba(77,100,80,.2);
+  --lift-1:0 1px 2px rgba(60,40,20,.07);
+  --lift-2:0 2px 4px rgba(60,40,20,.05),0 10px 24px -10px rgba(60,40,20,.22);
+  --display:'Outfit',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Hanken Grotesk',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --gutter:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink-2);font:400 17px/1.65 var(--body);
+  background:var(--paper) radial-gradient(rgba(77,100,80,.16) 1px,transparent 1.4px) 0 0/24px 24px;
+  -webkit-font-smoothing:antialiased;font-synthesis:none}
+/* No italics, ever: not from a tag, not from a browser default. */
+i,em,cite,address,dfn,var{font-style:normal}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--evergreen);font-weight:600;text-decoration:underline;text-decoration-color:rgba(77,100,80,.45);
+  text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{text-decoration-color:var(--sage)}
+.shell{width:min(100% - 2*var(--gutter),1080px);margin:0 auto}
+.narrow{width:min(100% - 2*var(--gutter),760px);margin:0 auto}
+
+/* top bar: the wordmark, as on the home page */
+.bar{padding:18px 0}
+.bar .shell{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 22px}
+.brand{display:inline-flex;padding:4px 0}
+.brand img{height:30px;width:auto}
+.bar nav{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 15px/1.3 var(--display)}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{text-decoration:underline}
+
+/* type */
+.eyebrow{font:700 12px/1.2 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin:0 0 12px}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,64px);line-height:1;margin:0 0 20px}
+h2{font-size:clamp(28px,3.8vw,40px);line-height:1.05;margin:0 0 16px}
+h3{font-size:21px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px}
+.two{display:block;color:var(--sage)}
+.lead{font-size:clamp(18px,2.1vw,20px);line-height:1.6;max-width:62ch;margin:0 0 28px}
+p{margin:0 0 14px}
+strong{color:var(--ink);font-weight:700}
+.small{font-size:14px;color:var(--pencil)}
+
+/* blocks */
+section{padding:clamp(40px,7vw,80px) 0}
+.alt{background:var(--paper-2)}
+/* a white card taped onto the page */
+.card,.note{position:relative;background:var(--card);border-radius:6px;box-shadow:var(--lift-2)}
+.card{padding:clamp(22px,3vw,30px)}
+.card::before,.note::before{content:"";position:absolute;top:-11px;width:92px;height:22px;opacity:.88;
+  background:var(--tape-butter) linear-gradient(90deg,rgba(255,255,255,.22) 50%,transparent 50%) 0 0/10px 100%;
+  clip-path:polygon(3% 0,97% 0,100% 16%,97% 33%,100% 50%,97% 67%,100% 84%,97% 100%,3% 100%,0 84%,3% 67%,0 50%,3% 33%,0 16%)}
+.card::before{left:28px;transform:rotate(-3deg)}
+/* the rename note */
+.note{max-width:640px;margin:0 0 34px;padding:18px 22px 16px;border-left:4px solid var(--sage);font-size:16px;line-height:1.55}
+.note::before{right:26px;transform:rotate(3deg);background-color:var(--tape-leaf)}
+.note p{margin:0}
+
+/* press */
+.facts{width:100%;border-collapse:collapse;font-size:16px}
+.facts th,.facts td{text-align:left;vertical-align:top;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts th{width:30%;padding-right:18px;font:600 16px/1.45 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.release{background:var(--card);border-radius:6px;box-shadow:var(--lift-1);border-left:4px solid var(--sage);
+  padding:16px 22px 14px;margin:0 0 18px}
+.release .date{font:700 12px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--pencil);margin:0 0 8px}
+.release h3{margin:0 0 6px}
+.release h3 a{color:var(--ink);text-decoration-color:rgba(77,100,80,.35)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px}
+.dl{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;font-weight:400}
+.dl img{border-radius:6px;box-shadow:var(--lift-2);background:var(--card)}
+.dl .meta{font-size:13px;line-height:1.4;color:var(--pencil)}
+.dl:hover .meta{color:var(--ink-2)}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.shots img{border-radius:10px}
+.tile{display:grid;place-items:center;height:210px;padding:22px;background:var(--card);border-radius:6px;box-shadow:var(--lift-2)}
+.dl .tile img{box-shadow:none;border-radius:0;background:none;max-height:166px;width:auto}
+.dl .tile img.icon{border-radius:22%}
+
+/* a dated release */
+.hero-img{border-radius:6px;overflow:hidden;box-shadow:var(--lift-2);margin:8px 0 0}
+article.pr h1{font-size:clamp(32px,5vw,50px)}
+article.pr h2{font-size:clamp(22px,2.6vw,26px);letter-spacing:-.025em;margin:34px 0 12px}
+article.pr .standfirst{font-weight:600;font-size:19px;line-height:1.5;color:var(--ink)}
+
+footer.foot{padding:30px 0 48px;font-size:14px;color:var(--pencil);border-top:1px solid var(--line)}
+footer.foot .shell{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+
+@media (max-width:720px){
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+@media (max-width:560px){
+  .bar nav{gap:4px 14px;font-size:14px}
+  .facts th,.facts td{display:block;width:auto;padding:0}
+  .facts th{padding-top:12px;border-bottom:0}
+  .facts td{padding:2px 0 12px}
+  .tile{height:180px}
+}

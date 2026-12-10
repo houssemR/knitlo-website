@@ -20,9 +20,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 const SITE = 'https://knitlo.com';
 
-// Campaign pages and their press releases: dated Christmas 2026 pages,
-// published under the old name and still being edited on main. They are
-// checked for working links and alt text, not for the new vocabulary.
+// Campaign pages: dated Christmas 2026 pages, published under the old name
+// and still being edited on main. They are checked for working links and alt
+// text, not for the new vocabulary. presse/ is skipped here only because its
+// rename notes name the old brand on purpose; the Press section checks it.
 const CAMPAIGN = ['christmas/', 'jul/', 'julestrikk/', 'julstickning/', 'weihnachten/', 'presse/'];
 const CAMPAIGN_FILES = ['static/pages.css'];  // their shared stylesheet
 const isCampaign = (rel) => CAMPAIGN.some((c) => rel.startsWith(c)) || CAMPAIGN_FILES.includes(rel);
@@ -287,6 +288,110 @@ section('Content');
   check('text inks reach WCAG AA on paper and on white', bad);
 }
 
+// ---------------------------------------------------------------- press
+// The press kit (/presse/) and its dated releases. The releases went out
+// under the old name: "Craft MadeBy" may stand only in a dated rename note
+// (data-rename-note) and in a release title as it was published
+// (data-historic). Everything else says Knitlo, crafters and the handmade
+// stamp, like the rest of the site.
+section('Press');
+const PRESS = HTML.filter((f) => f.startsWith('presse/'));
+const PUBLIC = path.join(ROOT, 'public');
+const PUBLISHED_TITLES = [
+  'Dansk app inviterer til julestrik i grupper på fem',     // Publia, 29 Oct 2026
+  'Dansk app vil bevise, at håndarbejde er lavet i hånden', // Publia, 28 Oct 2026
+  'Dansk app inviterer til julestrikk i grupper på fem',    // the Norwegian release
+  'Dansk app bjuder in till julstickning i grupper på fem', // the Swedish release
+];
+{
+  const hits = [];
+  for (const f of PRESS) {
+    const s = read(f);
+    for (const [re, label] of [[/certif/gi, 'certif-'], [/\bmakers?\b/gi, 'maker']]) {
+      for (const m of s.matchAll(re)) {
+        hits.push(`${f}: "${label}" in …${s.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ')}…`);
+      }
+    }
+  }
+  check(`the press pages say neither "certif-" nor "maker(s)" (${PRESS.length} pages)`, [!PRESS.length && 'no pages under presse/', ...hits]);
+}
+{
+  const problems = [];
+  const fenced = (kind) => new RegExp(`<(\\w+)\\b[^>]*\\sdata-${kind}\\b[^>]*>([\\s\\S]*?)<\\/\\1>`, 'g');
+  const text = (h) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  for (const f of PRESS) {
+    const s = read(f);
+    const notes = [...s.matchAll(fenced('rename-note'))].map((m) => text(m[2]));
+    if (!notes.length) problems.push(`${f}: no rename note (data-rename-note)`);
+    for (const n of notes) {
+      if (!/Knitlo/.test(n) || !/\b(december|desember) 2026\b/i.test(n)) problems.push(`${f}: a rename note without Knitlo and its date: "${n}"`);
+    }
+    for (const m of s.matchAll(fenced('historic'))) {
+      if (!PUBLISHED_TITLES.includes(text(m[2]))) problems.push(`${f}: data-historic on something that is not a published title: "${text(m[2])}"`);
+    }
+    const rest = s.replace(fenced('rename-note'), ' ').replace(fenced('historic'), ' ');
+    for (const m of rest.matchAll(/craft[\s -]+madeby/gi)) {
+      problems.push(`${f}: "Craft MadeBy" outside the rename note in …${rest.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ')}…`);
+    }
+  }
+  if (PRESS.includes('presse/index.html')) {
+    const notes = [...read('presse/index.html').matchAll(fenced('rename-note'))].map((m) => text(m[2]));
+    if (!notes.some((n) => /hedder nu Knitlo/.test(n))) problems.push('presse/index.html: no Danish rename note at the top');
+    if (!notes.some((n) => /is now called Knitlo/.test(n))) problems.push('presse/index.html: no English rename note in the English section');
+  }
+  check('"Craft MadeBy" appears only in the dated rename notes and the titles as published', problems);
+}
+{
+  const problems = [];
+  const used = new Set();
+  const FILE = /\.(jpe?g|png|svg|webp|gif|ico|pdf|zip)$/i;
+  const inPublic = (p) => {
+    const abs = path.join(PUBLIC, decodeURIComponent(p.replace(/^\//, '')));
+    return abs.startsWith(PUBLIC) && fs.existsSync(abs) && fs.statSync(abs).isFile();
+  };
+  for (const f of PRESS) {
+    const html = read(f);
+    const refs = [
+      ...attrs(html, 'img', 'src'),
+      ...attrs(html, 'img', 'srcset').flatMap((s) => s.split(',').map((x) => x.trim().split(/\s+/)[0])),
+      ...attrs(html, 'a', 'href').filter((h) => FILE.test(h.split(/[?#]/)[0])),
+      ...attrs(html, 'link', 'href').filter((h) => FILE.test(h.split(/[?#]/)[0])),
+      ...[...html.matchAll(/<meta[^>]+(?:property|name)="(?:og|twitter):image"[^>]+content="([^"]+)"/g)].map((m) => m[1]),
+    ];
+    for (let ref of refs) {
+      if (ref.startsWith(SITE)) ref = ref.slice(SITE.length);
+      if (/^(https?:)?\/\//i.test(ref) || /^data:/.test(ref)) { problems.push(`${f}: ${ref} is not on this site`); continue; }
+      const clean = ref.split(/[?#]/)[0];
+      const abs = clean.startsWith('/') ? clean : path.posix.join('/' + f.replace(/[^/]*$/, ''), clean);
+      used.add(abs);
+      if (!inPublic(abs)) problems.push(`${f}: ${ref} is not a file in public/`);
+      if (/craft-madeby|\/skaermbillede-/i.test(abs)) problems.push(`${f}: ${ref} is an old-brand file`);
+    }
+  }
+  const kit = PRESS.includes('presse/index.html') ? read('presse/index.html') : '';
+  const offers = (p) => kit.includes(`href="${p}"`) && kit.includes(`src="${p}"`);
+  const want = ['/presse/billeder/knitlo-ikon.png', ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `/presse/billeder/knitlo-skaermbillede-${n}.jpg`)];
+  for (const p of want) if (!offers(p)) problems.push(`the press kit does not offer ${p}`);
+  if (!['png', 'svg'].some((x) => offers(`/presse/billeder/knitlo-wordmark.${x}`))) problems.push('the press kit does not offer the Knitlo wordmark');
+  if (!/Kreditér gerne "Knitlo"/.test(kit)) problems.push('no credit line: Kreditér gerne "Knitlo"');
+  const billeder = path.join(PUBLIC, 'presse/billeder');
+  for (const file of fs.existsSync(billeder) ? fs.readdirSync(billeder) : []) {
+    if (!used.has(`/presse/billeder/${file}`)) problems.push(`public/presse/billeder/${file} is not used by any press page`);
+  }
+  check('every image on the press pages is a file in public/; the kit offers the Knitlo icon, wordmark and 8 store pages, and nothing old is left', problems);
+}
+{
+  const bad = [];
+  for (const f of [...PRESS, 'static/presse.css'].filter((x) => all.includes(x))) {
+    const s = read(f);
+    if (/Playfair/i.test(s)) bad.push(`${f}: Playfair`);
+    if (/font-style\s*:\s*italic/i.test(s)) bad.push(`${f}: font-style: italic`);
+    if (/family=[^"']*ital/i.test(s)) bad.push(`${f}: an italic font file is loaded`);
+    if (/href="\/static\/pages\.css"/.test(s)) bad.push(`${f}: uses the campaign stylesheet (old palette and type)`);
+  }
+  check('the press pages use the Knitlo type: Outfit and Hanken Grotesk, no Playfair, no italics', bad);
+}
+
 // ---------------------------------------------------------------- browser
 section('In a browser (offline)');
 const MIME = {
@@ -462,6 +567,19 @@ for (const p of ['/privacy.html', '/terms.html', '/community-guidelines.html', '
     res.status() !== 200 && `status ${res.status()}`,
     !/Knitlo/.test(await page.locator('body').innerText()) && 'no "Knitlo" on the page',
     o.sw > o.vw + 1 && `page is ${o.sw}px wide`,
+    ...errors,
+  ]);
+  await context.close();
+}
+
+for (const p of PRESS.map((f) => '/' + f.replace(/index\.html$/, ''))) {
+  const { context, page, errors } = await open({ width: 360, height: 800 });
+  const res = await page.goto(ORIGIN + p, { waitUntil: 'load' });
+  const o = await overflow(page);
+  check(`${p} opens, fits 360px and says Knitlo`, [
+    res.status() !== 200 && `status ${res.status()}`,
+    !/Knitlo/.test(await page.title()) && `title "${await page.title()}"`,
+    o.sw > o.vw + 1 && `page is ${o.sw}px wide`, ...o.out,
     ...errors,
   ]);
   await context.close();
