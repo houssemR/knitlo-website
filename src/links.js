@@ -13,7 +13,7 @@ export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com
 // Social accounts still carry their old handles; the links are the live ones.
 export const INSTAGRAM_URL = 'https://www.instagram.com/craft_madeby/';
 export const PINTEREST_URL = 'https://pinterest.com/socialcraftmadeby/';
-export const FACEBOOK_URL = 'https://www.facebook.com/people/Craft-MadeBy/61594194715747/';
+export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61594194715747';
 
 export const SUPPORT_EMAIL = 'support@knitlo.com';
 // FormSubmit relays the contact form to the support inbox (no backend on a

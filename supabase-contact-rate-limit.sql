@@ -1,4 +1,4 @@
--- Site-wide daily quota for the craftmadeby.com contact form (100/day).
+-- Site-wide daily quota for the knitlo.com contact form (100/day).
 -- Apply to the PROD project (madeby / yudqqdnpyguyekqcjvhr).
 --
 -- The form calls contact_form_ticket() with the public anon key:

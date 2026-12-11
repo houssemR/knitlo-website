@@ -1,4 +1,4 @@
-// Maker profile links: https://craftmadeby.com/m/<INVITE-CODE>
+// Crafter profile links: https://knitlo.com/m/<INVITE-CODE>
 //
 // The page is rendered by the Supabase edge function `profile-card` (it has
 // the Open Graph tags that give the link a rich preview). Supabase serves
@@ -15,7 +15,7 @@ const UPSTREAM = "https://yudqqdnpyguyekqcjvhr.supabase.co/functions/v1/profile-
 
 const notFound = () =>
   new Response(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Craft MadeBy</title><meta name="robots" content="noindex"><style>body{margin:0;background:#FFF8F5;color:#1E1B19;font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}a{color:#2F4A3C}</style></head><body><div><h1>This invite link is no longer valid</h1><p><a href="/">Back to craftmadeby.com</a></p></div></body></html>`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Knitlo</title><meta name="robots" content="noindex"><style>body{margin:0;background:#FFF8F5;color:#1E1B19;font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}a{color:#2F4A3C}</style></head><body><div><h1>This invite link is no longer valid</h1><p><a href="/">Back to knitlo.com</a></p></div></body></html>`,
     { status: 404, headers: { "content-type": "text/html; charset=utf-8" } },
   );
 
@@ -30,7 +30,7 @@ export default async (request: Request, context: Context) => {
   let upstream: Response;
   try {
     upstream = await fetch(`${UPSTREAM}/${path}`, {
-      headers: { "user-agent": request.headers.get("user-agent") ?? "craftmadeby.com" },
+      headers: { "user-agent": request.headers.get("user-agent") ?? "knitlo.com" },
     });
   } catch {
     return notFound();
