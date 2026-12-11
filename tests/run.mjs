@@ -219,10 +219,11 @@ section('Content');
 }
 {
   const bundle = TEXT.filter((f) => f.startsWith('assets/') && f.endsWith('.js')).map(read).join('\n');
-  check('the contact form posts to support@knitlo.com', [
+  check('the contact form posts to our own contact-form function', [
     SUPPORT_EMAIL !== 'support@knitlo.com' && `SUPPORT_EMAIL is ${SUPPORT_EMAIL}`,
-    !CONTACT_ENDPOINT.endsWith('/support@knitlo.com') && `CONTACT_ENDPOINT is ${CONTACT_ENDPOINT}`,
-    !(bundle.includes('formsubmit.co/ajax/') && bundle.includes('support@knitlo.com')) && 'the endpoint is not in the built script',
+    !CONTACT_ENDPOINT.endsWith('/functions/v1/contact-form') && `CONTACT_ENDPOINT is ${CONTACT_ENDPOINT}`,
+    !bundle.includes(CONTACT_ENDPOINT) && 'the endpoint is not in the built script',
+    /formsubmit/i.test(bundle) && 'FormSubmit is still in the built script',
   ]);
 }
 {
@@ -541,6 +542,34 @@ for (const viewport of [{ width: 360, height: 800 }, { width: 1440, height: 900 
   check('/m/<code> fetches and shows the crafter card in place', [
     !shown && 'the card was not shown',
     !page.url().endsWith('/m/ABC123') && `address became ${page.url()}`,
+  ]);
+  await context.close();
+}
+
+for (const [what, status, body, shows] of [
+  ['sends what was typed and says so', 200, { ok: true }, /Message sent/],
+  ['says so when the day is full', 429, { error: 'limited' }, /today’s message limit/],
+  ['asks for a better address when the server refuses it', 400, { error: 'invalid_email' }, /check it and send again/],
+  ['offers the support address when sending fails', 502, { error: 'not_sent' }, /Sending failed/],
+]) {
+  const { context, page } = await open({ width: 390, height: 844 });
+  let sent = null;
+  await page.route(CONTACT_ENDPOINT, (route) => {
+    sent = route.request().postDataJSON();
+    return route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+  });
+  await page.goto(ORIGIN + '/?email=nora@example.com&name=Nora#contact', { waitUntil: 'load' });
+  await page.locator('.contact-form select').selectOption('Feature request');
+  await page.locator('.contact-form textarea').fill('More hats, please.');
+  const trap = await page.locator('.contact-trap input').boundingBox();
+  await page.locator('.contact-submit').click();
+  const seen = await page.locator('#contact').getByText(shows).waitFor({ timeout: 3000 }).then(() => true, () => false);
+  check(`the contact form ${what}`, [
+    !seen && `no ${shows} after a ${status}`,
+    JSON.stringify(sent) !== JSON.stringify({ name: 'Nora', email: 'nora@example.com', topic: 'Feature request', message: 'More hats, please.', website: '' })
+      && `it sent ${JSON.stringify(sent)}`,
+    !(trap && trap.x < 0) && 'the field for scripts is on screen',
+    status >= 400 && status !== 429 && (await page.locator('.contact-form textarea').inputValue()) !== 'More hats, please.' && 'the typed message was lost',
   ]);
   await context.close();
 }

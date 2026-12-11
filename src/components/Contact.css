@@ -40,6 +40,7 @@
 .contact-counter { align-self: flex-end; font-size: .8rem; color: var(--pencil); }
 .contact-counter.at-limit { color: var(--ink-red); font-weight: 600; }
 .contact-error { font-size: .95rem; color: var(--ink-red); }
+.contact-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .contact-error a { color: inherit; text-decoration: underline; }
 .contact-submit {
   align-self: flex-start;

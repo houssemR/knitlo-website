@@ -33,7 +33,8 @@ there; the tests fail if a component writes its own YouTube link.
   `<img>` has `alt`, and every home-page image has `width` and `height`;
 - the process section has its four steps in order (make, stamp, sell, paid);
 - the YouTube link is the `src/links.js` constant; the contact form posts to
-  support@knitlo.com; title/description/Open Graph/Twitter tags say Knitlo;
+  our own edge function (app repo, `supabase/functions/contact-form`), and each
+  of its answers shows the right message; title/description/Open Graph/Twitter tags say Knitlo;
 - `.well-known` app-link files, legal pages, Stripe return pages and the 404
   are in the build; the text inks pass WCAG AA;
 - in headless Chromium against a local server, with every outside request

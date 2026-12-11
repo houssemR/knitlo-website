@@ -16,6 +16,6 @@ export const PINTEREST_URL = 'https://pinterest.com/knitloapp/';
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61594194715747';
 
 export const SUPPORT_EMAIL = 'support@knitlo.com';
-// FormSubmit relays the contact form to the support inbox (no backend on a
-// static site). Its first submission sends an activation mail to that inbox.
-export const CONTACT_ENDPOINT = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
+// Our own edge function (app repo, supabase/functions/contact-form) mails the
+// contact form to the support inbox. It answers only to pages on knitlo.com.
+export const CONTACT_ENDPOINT = 'https://yudqqdnpyguyekqcjvhr.supabase.co/functions/v1/contact-form';
